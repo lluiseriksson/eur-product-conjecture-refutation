@@ -8,12 +8,12 @@
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
@@ -23,7 +23,7 @@
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\States}{\mathcal{S}}
 
-\title{Complete Refutation of the Abdelkhalek-Schwonnek-Maassen-Werner Product-State Conjecture for Non-Shannon Dual R\'enyi Entropic Uncertainty Diagrams}
+\title{Complete Refutation of the Abdelkhalek-Schwonnek-Maassen-Werner Product-State Conjecture for All Finite Dual R\'enyi and Shannon Entropic Uncertainty Diagrams}
 \author{Lluis Eriksson\\
 \small Independent Researcher (\texttt{editor@airr.science})}
 \date{December 18, 2026}
@@ -32,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-Abdelkhalek, Schwonnek, Maassen, Furrer, Duhme, Raynal, Englert, and Werner (Int.\ J.\ Quantum Inf.\ 13, 1550045, 2015; arXiv:1509.00398, Section 5.5, Conjecture 1) conjectured that whenever two projective observables are linked by a tensor-product unitary $U = U_1 \otimes U_2$, every quantum state $\rho$ admits a product state $\rho_1 \otimes \rho_2$ realizing the same pair of R\'enyi entropies $(H_\alpha(p_X^\rho), H_\beta(p_Y^\rho))$. We completely refute this conjecture for every non-Shannon dual R\'enyi pair $(\alpha,\beta) \neq (1,1)$ satisfying the Maassen-Uffink duality relation $\alpha^{-1} + \beta^{-1} = 2$ ($\alpha,\beta \in (\tfrac{1}{2},\infty)$), and establish the exact quantitative transition governing the failure. First, via a one-line sum-of-squares identity for extremal skewness $\kappa(d) = (d-2)/\sqrt{d-1}$ combined with a direct Schur-complement analysis of arbitrary (pure or mixed) density matrices, we prove a universal single-factor lower bound $H_\beta(q(\rho)) \ge \ln d - 2\beta\varepsilon - \frac{2\beta(2\beta-1)}{3}\kappa(d)\varepsilon^{3/2} - 75\beta(d-1)\varepsilon^2$ for every complex Hadamard unitary $U \in U(d)$ ($d \ge 2$), $\beta \in (\tfrac{1}{2},1)$, and $\varepsilon = 1 - \max_j p_j(\rho) \le (25(d-1))^{-1}$. Second, because $\kappa(d_1 d_2) > \max(\kappa(d_1),\kappa(d_2))$ for all integers $d_1,d_2 \ge 2$, the symmetric entangled family $|\psi_d(\varepsilon)\rangle = \sqrt{1-\varepsilon}\,|0\rangle + \sqrt{\varepsilon/(d-1)}\sum_{j=1}^{d-1}|j\rangle$ (up to local dephasing phases, and basis-swapped to $U^*|\psi_d(\varepsilon)\rangle$ when $\beta > \tfrac{3}{2}$) unconditionally refutes the bipartite conjecture in every composite dimension $d = d_1 d_2 \ge 4$ for every product of complex Hadamard matrices $U_1 \otimes U_2$ and every dual pair with $\max(\alpha,\beta) > \tfrac{3}{2}$. Third, for every non-Shannon dual pair $\alpha \in (\tfrac{1}{2},1)\cup(1,\infty)$ on $H_2^{\otimes m}$ (assuming $\alpha > 1$ without loss of generality by basis swap), the same entangled family collapses the uncertainty boundary asymptotically onto the straight Maassen-Uffink line $H_\alpha + H_\beta = m\ln 2$ as $m \to \infty$ for any fixed $h_0 \in (0,\ln 2)$, whereas every $m$-qubit product state with $H_\alpha(p) \le h_0$ remains uniformly bounded above that line by $c_{\alpha,\beta}(h_0)h_0 > 0$; by induction on $m$, this refutes the bipartite conjecture for every non-Shannon dual pair, with an exact critical-line dichotomy at $(\tfrac{3}{2},\tfrac{3}{4})$ governed by $g(d) = (d+2)/\sqrt{d-1} > 4 \iff d \ge 11$ ($m \ge 4$ on $H_2^{\otimes m}$). Fourth, at $(\alpha,\beta)=(2,\tfrac{2}{3})$ we prove strict concavity of the single-qubit optimal curve $f_{H_2}^{(2,2/3)}(h)$ via a cube-root rationalization and an explicit sum-of-squares octic, determine the exact golden-ratio limit gap $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$ at $h_* = \ln\frac{5}{3}$, and give explicit integer-amplitude rational counterexample certificates for $H_2^{\otimes m}$ ($m \in \{2,3,4,5,6,8\}$), beginning at $m=2$ with $|\tilde\psi_4\rangle = (7,1,1,1)^T$. Finally, we explain why the Shannon point $(\alpha,\beta)=(1,1)$ uniquely escapes this mechanism.
+Abdelkhalek, Schwonnek, Maassen, Furrer, Duhme, Raynal, Englert, and Werner (Int.\ J.\ Quantum Inf.\ 13, 1550045, 2015; arXiv:1509.00398, Section V.E, Conjecture V.6) conjectured that whenever two projective observables are linked by a tensor-product unitary $U = U_1 \otimes U_2$, every quantum state $\rho$ admits a bipartite product state $\rho_1 \otimes \rho_2$ realizing the same pair of R\'enyi entropies $(H_\alpha(p_X^\rho), H_\beta(p_Y^\rho))$. We completely refute this conjecture for every finite dual R\'enyi pair $(\alpha,\beta) \in (\tfrac{1}{2},\infty)^2$ satisfying the Maassen-Uffink duality relation $\alpha^{-1} + \beta^{-1} = 2$, including the Shannon point $(\alpha,\beta) = (1,1)$, and establish the exact quantitative transitions governing the failure. First, via a one-line weighted sum-of-squares proof of the classical extremal skewness bound $\kappa(d) = (d-2)/\sqrt{d-1}$ combined with a direct Schur-complement analysis of arbitrary (pure or mixed) density matrices, we prove a universal single-factor lower bound $H_\beta(q(\rho)) \ge \ln d - 2\beta\varepsilon - \frac{2\beta(2\beta-1)}{3}\kappa(d)\varepsilon^{3/2} - 75\beta(d-1)\varepsilon^2$ (in nats) for every complex Hadamard unitary $U \in U(d)$ ($d \ge 2$), $\beta \in (\tfrac{1}{2},1)$, and $\varepsilon = 1 - \max_j p_j(\rho) \le (25(d-1))^{-1}$. Second, because $\kappa(d_1 d_2) > \max(\kappa(d_1),\kappa(d_2))$ for all integers $d_1,d_2 \ge 2$, the symmetric entangled family $|\psi_d(\varepsilon)\rangle = \sqrt{1-\varepsilon}\,|0\rangle + \sqrt{\varepsilon/(d-1)}\sum_{j=1}^{d-1}|j\rangle$ (up to local dephasing phases, and basis-swapped to $U^*|\psi_d(\varepsilon)\rangle$ when $\beta > \tfrac{3}{2}$) unconditionally refutes the bipartite conjecture in every composite dimension $d = d_1 d_2 \ge 4$ for every product of complex Hadamard matrices $U_1 \otimes U_2$ and every dual pair with $\max(\alpha,\beta) > \tfrac{3}{2}$. Third, for every finite dual pair $\alpha \in (\tfrac{1}{2},\infty)$ on $H_2^{\otimes m}$ (assuming $\alpha \ge 1$ without loss of generality by basis swap) and any fixed $h_0 \in (0,\ln 2)$, every $m$-qubit fully product state with $H_\alpha(p) \le h_0$ obeys the budget-dependent lower floor $H_\beta(q) \ge m\ln 2 - (1 - c_{\alpha,\beta}(h_0))h_0$ with $c_{\alpha,\beta}(h_0) > 0$ independent of $m$, whereas the same entangled family (with fixed $\varepsilon_0$ for $\alpha > 1$ and dimension-dependent $\varepsilon_m = h_0/\ln(2^m-1)$ at Shannon $\alpha = \beta = 1$) achieves $H_\alpha(p) \to h_0$ and $H_\beta(q) - m\ln 2 \to -h_0$ as $m \to \infty$; by induction on $m$, this refutes bipartite Conjecture V.6 for every finite dual pair. We prove strict concavity of the single-qubit optimal curve $f_{H_2}^{(\alpha,\beta)}$ at both $(\tfrac{3}{2},\tfrac{3}{4})$ (yielding the exact small-$\varepsilon$ symmetric-family threshold $g(d)=(d+2)/\sqrt{d-1} > 4 \iff d \ge 11$, i.e.\ $m \ge 4$ on $H_2^{\otimes m}$, together with rigorous finite counterexamples for $m \in \{4,5,6,8\}$) and Shannon $(1,1)$ (yielding an exact finite counterexample at $m=64$, $\varepsilon = \tfrac{1}{128}$ certified via the Pythagorean triple $(20,21,29)$ and a single exact integer-power inequality). Fourth, at $(\alpha,\beta)=(2,\tfrac{2}{3})$ we prove strict concavity of $f_{H_2}^{(2,2/3)}$ via a cube-root rationalization and an ordinary polynomial sum-of-squares octic, determine the exact golden-ratio asymptotic gap $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$ at $h_* = \ln\frac{5}{3}$, and give exact integer-amplitude rational certificates for $H_2^{\otimes m}$ ($m \in \{2,3,4,5,6,8\}$), starting at $m=2$ with $|\tilde\psi_4\rangle = (7,1,1,1)^T$.
 \end{abstract}
 
 \section{Introduction}
@@ -43,12 +43,12 @@ Entropic uncertainty relations quantify the fundamental incompatibility of two p
 \label{eq:pq_def}
 p_j(\rho) := \langle x_j | \rho | x_j \rangle, \qquad q_k(\rho) := \langle y_k | \rho | y_k \rangle = (U \rho U^*)_{kk} \qquad (0 \le j,k \le d-1).
 \end{equation}
-For $\alpha \in (0,1)\cup(1,\infty)$, the $\alpha$-R\'enyi entropy (taken in natural logarithms throughout; all inequalities are invariant under a common change of logarithmic base) is
+For $\alpha \in (0,1)\cup(1,\infty)$, the $\alpha$-R\'enyi entropy is taken in natural logarithms (nats) throughout:
 \begin{equation}
 \label{eq:renyi_def}
 H_\alpha(p) := \frac{1}{1-\alpha}\ln \sum_{j=0}^{d-1} p_j^\alpha,
 \end{equation}
-with continuous limits $H_1(p) = -\sum_j p_j \ln p_j$ (Shannon entropy) and $H_\infty(p) = -\ln \max_j p_j$ (min-entropy). Whenever $(\alpha,\beta) \in (\tfrac{1}{2},\infty)^2$ satisfies the Maassen-Uffink duality relation
+with continuous limits $H_1(p) = -\sum_j p_j \ln p_j$ (Shannon entropy) and $H_\infty(p) = -\ln \max_j p_j$ (min-entropy). Converting to another logarithmic base $\log_b$ leaves all homogeneous uncertainty inequalities invariant and rescales all entropy-valued constants (such as the remainder constants in Theorem~\ref{thm:skewness}(b)) by $1/\ln b$. Whenever $(\alpha,\beta) \in (\tfrac{1}{2},\infty)^2$ satisfies the Maassen-Uffink duality relation
 \begin{equation}
 \label{eq:duality}
 \frac{1}{\alpha} + \frac{1}{\beta} = 2,
@@ -60,27 +60,27 @@ H_\alpha(p(\rho)) + H_\beta(q(\rho)) \ge -\ln c^2, \qquad c := \max_{0 \le j,k <
 \end{equation}
 When $U \in U(d)$ is a complex Hadamard matrix (equivalently, $X$ and $Y$ are mutually unbiased bases, $|U_{kj}| = d^{-1/2}$ for all $j,k$), we have $-\ln c^2 = \ln d$.
 
-In a systematic study of optimal entropic uncertainty relations, Abdelkhalek, Schwonnek, Maassen, Furrer, Duhme, Raynal, Englert, and Werner \cite{ASMF15} characterized the exact cases of equality in \eqref{eq:MU} (Theorem 1 of \cite{ASMF15}), solved the qubit case $d=2$ for arbitrary unitaries and R\'enyi parameters (extending the Shannon analyses of \cite{SR98,GMR03}), falsified an earlier conjecture of Englert et al.\ \cite{Englert08} in $d=4$, and formulated the full \emph{uncertainty diagram} (the monotone closure of the achievable entropy pairs $\{(H_\alpha(p(\rho)), H_\beta(q(\rho))) : \rho \in \States(\C^d)\}$). In Section 5.5 of \cite{ASMF15}, based on random sampling in composite dimensions, they proposed four structural conjectures. The first is the following tensor-product reduction conjecture:
+In a systematic study of optimal entropic uncertainty relations, Abdelkhalek, Schwonnek, Maassen, Furrer, Duhme, Raynal, Englert, and Werner \cite{ASMF15} (we cite the arXiv numbering of \texttt{arXiv:1509.00398} throughout) formalized the \emph{uncertainty diagram} (Section II, the monotone closure of the achievable entropy pairs $\{(H_\alpha(p(\rho)), H_\beta(q(\rho))) : \rho \in \States(\C^d)\}$), characterized the exact cases of equality in \eqref{eq:MU} (Theorem IV.1), solved the qubit case $d=2$ for arbitrary unitaries and R\'enyi parameters (Section V.D, extending the Shannon analyses of \cite{SR98,GMR03}), falsified an earlier conjecture of Englert et al.\ \cite{Englert08} in $d=4$, and formulated four structural conjectures in Section V.E based on random sampling in composite dimensions. The first of these is the following tensor-product reduction conjecture:
 
 \begin{quote}
-\textbf{Conjecture 1 of Abdelkhalek et al.\ \cite{ASMF15} (\texttt{conj:productNaff}):}
+\textbf{Conjecture V.6 of Abdelkhalek et al.\ \cite{ASMF15} (\texttt{conj:productNaff}):}
 \emph{Let the unitary operator $U$ linking the two observables be a matrix of the form $U = U_1 \otimes U_2$. Then for any state $\rho$ there exists a product state $\rho_1 \otimes \rho_2$ with the same pair of entropies $(H_\alpha(p_X^\rho), H_\beta(p_Y^\rho))$.}
 \end{quote}
 
-As the authors note immediately following Conjecture 1, additivity of R\'enyi entropies on product states implies that Conjecture 1 would reduce the optimal lower-left boundary of any tensor-product unitary $U_1 \otimes U_2$ to the infimal convolution of the factor boundaries, and by induction would reduce $H_2^{\otimes m}$ to the solved qubit boundary $f_{H_2}^{(\alpha,\beta)}$. Subsequent work by Schwonnek \cite{Schwonnek18} proved additivity for \emph{linear} Shannon uncertainty relations $\min_\rho (a H_1(p) + b H_1(q))$ under product measurements (a statement about the convex hull of the Shannon diagram at $\alpha=\beta=1$), leaving the full non-convex entropy diagram and all non-Shannon dual R\'enyi pairs open.
+As noted immediately following Conjecture V.6 in \cite{ASMF15}, additivity of R\'enyi entropies on product states implies that Conjecture V.6 would reduce the optimal lower-left boundary of any tensor-product unitary $U_1 \otimes U_2$ to the infimal convolution of the factor boundaries, and by induction would reduce $H_2^{\otimes m}$ to the $m$-qubit \emph{fully product} boundary generated by $f_{H_2}^{(\alpha,\beta)}$. Subsequent work by Schwonnek \cite{Schwonnek18} (Proposition 1 of \texttt{arXiv:1801.04602}) proved additivity for \emph{linear} Shannon uncertainty relations $\min_\rho (a H_1(p) + b H_1(q))$ under tensor-product measurements (a statement about the supporting hyperplanes of the convex hull of the Shannon diagram at $\alpha=\beta=1$), leaving the full non-convex entropy diagram and all dual R\'enyi pairs open.
 
-In this work we completely refute Conjecture 1 of \cite{ASMF15} for \emph{every} non-Shannon dual R\'enyi pair $(\alpha,\beta) \neq (1,1)$ obeying \eqref{eq:duality}, showing that entanglement strictly penetrates below the entire product-state uncertainty diagram (including its monotone closure). Our resolution comprises four interlocking unconditional theorems:
+In this work we completely refute Conjecture V.6 of \cite{ASMF15} for \emph{every} finite dual R\'enyi pair $(\alpha,\beta) \in (\tfrac{1}{2},\infty)^2$ obeying \eqref{eq:duality}, including the Shannon point $(\alpha,\beta) = (1,1)$, proving that entangled states strictly penetrate below the entire product-state uncertainty diagram (including its monotone closure). Throughout, we distinguish \emph{bipartite product} states $\rho_1 \otimes \rho_2 \in \States(\C^{d_1}) \otimes \States(\C^{d_2})$ from $m$-qubit \emph{fully product} states $\rho_1 \otimes \dots \otimes \rho_m \in \States(\C^2)^{\otimes m}$. Our resolution comprises four interlocking unconditional theorems:
 \begin{enumerate}
-\item \textbf{Theorem~\ref{thm:skewness} (Universal Extremal Skewness and Mixed-State Single-Factor Bound):} A one-line algebraic sum-of-squares identity proves $\max_{\overline{y}=0,\ \overline{y^2}\le 1} \overline{y^3} = \kappa(d) := (d-2)/\sqrt{d-1}$. Combining this with a direct Schur-complement decomposition of arbitrary density matrices $\rho \in \States(\C^d)$ yields an explicit, non-asymptotic lower bound on $H_\beta(q(\rho))$ for every complex Hadamard $U \in U(d)$ ($d \ge 2$), every $\beta \in (\tfrac{1}{2},1)$, and every pure or mixed state with $\varepsilon = 1 - \max_j p_j(\rho) \le (25(d-1))^{-1}$, with explicit remainder constant $C_{d,\beta} = 75\beta(d-1)$.
-\item \textbf{Theorem~\ref{thm:all_dim_refutation} (All-Dimension Bipartite Refutation for $\max(\alpha,\beta) > \tfrac{3}{2}$):} For every composite dimension $d = d_1 d_2 \ge 4$ ($d_1,d_2 \ge 2$), every product of complex Hadamard unitaries $U_1 \otimes U_2$ (including $U_{d_1}^F \otimes U_{d_2}^F$ and $H_2^{\otimes m}$), and every dual pair with $\alpha \in (\tfrac{1}{2},\tfrac{3}{4})\cup(\tfrac{3}{2},\infty)$, the symmetric entangled state $|\psi_d(\varepsilon)\rangle$ strictly violates the bipartite product-state lower bound, because $\kappa(d_1 d_2) > \max(\kappa(d_1),\kappa(d_2))$.
-\item \textbf{Theorem~\ref{thm:collapse} (Complete Non-Shannon Refutation via Maassen-Uffink Collapse and Exact Critical-Line Dichotomy):} For every non-Shannon dual pair $\alpha \in (\tfrac{1}{2},1)\cup(1,\infty)$ on $H_2^{\otimes m}$, $|\psi_{2^m}(\varepsilon)\rangle$ drives $H_\alpha(p) + H_\beta(q) - m\ln 2 \to 0$ exponentially in $m$, whereas every $m$-qubit product state obeys a uniform positive excess $c_{\alpha,\beta}(h)h > 0$ independent of $m$. By induction on $m$, this refutes the bipartite Conjecture 1 for every non-Shannon dual pair. On the exact critical line $(\alpha,\beta) = (\tfrac{3}{2},\tfrac{3}{4})$ (and symmetrically $(\tfrac{3}{4},\tfrac{3}{2})$), we establish the sharp dimension dichotomy $g(d) = (d+2)/\sqrt{d-1} > 4 \iff d \ge 11$, refuting Conjecture 1 for $H_2^{\otimes m}$ at every $m \ge 4$ ($d \ge 16$) while $m=2,3$ show no small-$\varepsilon$ symmetric violation.
-\item \textbf{Theorem~\ref{thm:explicit_2_23} (Exact Single-Qubit Concavity, Golden-Ratio Limit $\ln\frac{9}{8}$, and Rational Certificates at $(2,\tfrac{2}{3})$):} Via the cube-root rationalization $s = ((1+x)/(1-x))^{1/3}$, we prove strict concavity of $f_{H_2}^{(2,2/3)}(h)$ on $(0,\ln 2)$ from an explicit positive sum-of-squares octic $P_8(s)$, determine the exact asymptotic entanglement-versus-product gap $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$ attained at $s_* = \varphi^2 = (3+\sqrt{5})/2$ ($h_* = \ln\frac{5}{3}$), and provide finite-$\varepsilon$ integer-amplitude counterexamples certified in pure rational arithmetic for $H_2^{\otimes m}$ ($m \in \{2,3,4,5,6,8\}$), starting at $m=2$ with the direct bipartite $2 \times 2$ state $|\tilde\psi_4\rangle = (7,1,1,1)^T$.
+\item \textbf{Theorem~\ref{thm:skewness} (Extremal Skewness and Mixed-State Single-Factor Lower Bound):} A one-line weighted sum-of-squares identity proves the classical extremal skewness bound $\max_{\overline{y}=0,\ \overline{y^2}\le 1} \overline{y^3} = \kappa(d) := (d-2)/\sqrt{d-1}$ (originally due to Wilkins \cite{Wilkins44}), with exact equality characterization for both $d=2$ and $d \ge 3$. Combining this with a direct Schur-complement decomposition of arbitrary density matrices $\rho \in \States(\C^d)$ yields an explicit, non-asymptotic lower bound on $H_\beta(q(\rho))$ (in nats) for every complex Hadamard $U \in U(d)$ ($d \ge 2$), every $\beta \in (\tfrac{1}{2},1)$, and every pure or mixed state with $\varepsilon = 1 - \max_j p_j(\rho) \le (25(d-1))^{-1}$, with explicit remainder constant $C_{d,\beta} = 75\beta(d-1)$ and matching sharp upper bound constant $4\beta d$.
+\item \textbf{Theorem~\ref{thm:all_dim_refutation} (All-Dimension Bipartite Refutation for $\max(\alpha,\beta) > \tfrac{3}{2}$):} For every composite dimension $d = d_1 d_2 \ge 4$ ($d_1,d_2 \ge 2$), every product of complex Hadamard unitaries $U_1 \otimes U_2$ (including $U_{d_1}^F \otimes U_{d_2}^F$ and $H_2^{\otimes m}$), and every dual pair with $\alpha \in (\tfrac{1}{2},\tfrac{3}{4})\cup(\tfrac{3}{2},\infty)$, the symmetric entangled state $|\psi_d(\varepsilon)\rangle$ (up to local dephasing phases, and basis-swapped when $\beta > \tfrac{3}{2}$) strictly violates the bipartite product-state diagram, because $\kappa(d_1 d_2) > \max(\kappa(d_1),\kappa(d_2))$.
+\item \textbf{Theorem~\ref{thm:collapse} (Complete Refutation for All Finite Dual Pairs Including Shannon $(1,1)$, and Exact Critical-Line Concavity and Dichotomy):} For every finite dual pair $\alpha \in (\tfrac{1}{2},\infty)$ on $H_2^{\otimes m}$ (assuming $\alpha \ge 1$ by basis swap) and any fixed $h_0 \in (0,\ln 2)$, every $m$-qubit fully product state with $H_\alpha(p) \le h_0$ obeys the budget-dependent lower floor $H_\beta(q) \ge m\ln 2 - (1 - c_{\alpha,\beta}(h_0))h_0$ ($c_{\alpha,\beta}(h_0) > 0$ independent of $m$), while $|\psi_{2^m}(\varepsilon)\rangle$ (with fixed $\varepsilon_0$ for $\alpha > 1$ and $\varepsilon_m = h_0/\ln(2^m-1)$ at $\alpha = \beta = 1$) drives $H_\alpha(p) \to h_0$ and $H_\beta(q) - m\ln 2 \to -h_0$. By induction on $m$, bipartite Conjecture V.6 fails for every finite dual pair. We further prove strict concavity of $f_{H_2}^{(3/2,3/4)}$ via a rational substitution and degree-10 positivity identity (establishing the exact small-$\varepsilon$ symmetric-family threshold $g(d) = (d+2)/\sqrt{d-1} > 4 \iff d \ge 11$, i.e.\ $m \ge 4$ on $H_2^{\otimes m}$, and rigorously certifying finite counterexamples for $m \in \{4,5,6,8\}$), and strict concavity of $f_{H_2}^{(1,1)}$ (yielding an exact finite Shannon counterexample at $m = 64$, $\varepsilon = \tfrac{1}{128}$ certified via the Pythagorean triple $(20,21,29)$ and a single exact integer-power inequality).
+\item \textbf{Theorem~\ref{thm:explicit_2_23} (Exact Single-Qubit Concavity, Golden-Ratio Limit $\ln\frac{9}{8}$, and Rational Certificates at $(2,\tfrac{2}{3})$):} Via the cube-root rationalization $s = ((1+x)/(1-x))^{1/3}$, we prove strict concavity of $f_{H_2}^{(2,2/3)}(h)$ on $[0,\ln 2]$ from an ordinary polynomial sum-of-squares octic $P_8(s)$, determine the exact asymptotic entanglement-versus-product gap $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$ attained uniquely at $s_* = \varphi^2 = (3+\sqrt{5})/2$ ($h_* = \ln\frac{5}{3}$), and provide finite-$\varepsilon$ integer-amplitude counterexamples certified in pure rational arithmetic for $H_2^{\otimes m}$ ($m \in \{2,3,4,5,6,8\}$), starting at $m=2$ with the direct bipartite $2 \times 2$ state $|\tilde\psi_4\rangle = (7,1,1,1)^T$.
 \end{enumerate}
 
 \section{Preliminaries and the Symmetric Entangled Family}
 \label{sec:prelim}
 
-Throughout, $U \in U(d)$ is a complex Hadamard matrix if $|U_{kj}| = d^{-1/2}$ for all $0 \le j,k \le d-1$. Because multiplying $U$ on the left or right by diagonal unitary matrices leaves the outcome distributions $(p(\rho),q(\rho))$ invariant (after conjugating $\rho$ by the right diagonal unitary; cf.\ \cite{ASMF15}, Section 5.4), we may assume without loss of generality that $U$ is \emph{dephased} along row $0$ and column $0$:
+Throughout, $U \in U(d)$ is a complex Hadamard matrix if $|U_{kj}| = d^{-1/2}$ for all $0 \le j,k \le d-1$. Because multiplying $U$ on the left and right by diagonal unitaries ($U' = L U R$) preserves the outcome distributions $(p(\rho), q(\rho))$ after transforming $\rho \mapsto R^* \rho R$ (cf.\ \cite{ASMF15}, Section V.D; when $U = U_1 \otimes U_2$, local diagonal unitaries $L_1 \otimes L_2$ and $R_1 \otimes R_2$ preserve both bipartite product states and entanglement), we may assume without loss of generality that $U$ is \emph{dephased} along row $0$ and column $0$:
 \begin{equation}
 \label{eq:dephased}
 U_{0j} = \frac{1}{\sqrt{d}} \quad (0 \le j < d), \qquad U_{k0} = \frac{1}{\sqrt{d}} \quad (0 \le k < d).
@@ -94,9 +94,9 @@ For any integer $d \ge 2$ and $\varepsilon \in (0,1)$, define the symmetric unit
 \end{equation}
 In the rational parametrization $t \in \Q_{>0}$ (with $\varepsilon = (d-1)t^2/(1+(d-1)t^2)$), this is the normalization of $(1, t, \dots, t)^T$, or equivalently $(k, 1, \dots, 1)^T$ with $t = 1/k$.
 
-\begin{lemma}[Exact two-valued distributions of $|\psi_d(\varepsilon)\rangle$]
+\begin{lemma}[Distributions of $|\psi_d(\varepsilon)\rangle$]
 \label{lem:two_val}
-Let $U \in U(d)$ ($d \ge 2$) be any dephased complex Hadamard matrix satisfying \eqref{eq:dephased}. For $\rho = |\psi_d(\varepsilon)\rangle\langle\psi_d(\varepsilon)|$, the distributions $p = p(\rho)$ and $q = q(\rho)$ are exactly two-valued:
+Let $U \in U(d)$ ($d \ge 2$) be any dephased complex Hadamard matrix satisfying \eqref{eq:dephased}. For $\rho = |\psi_d(\varepsilon)\rangle\langle\psi_d(\varepsilon)|$ with $\varepsilon \in (0,1)$, the distributions $p = p(\rho)$ and $q = q(\rho)$ have at most two distinct probability values and are given by
 \begin{equation}
 \label{eq:pq_sym}
 p = \Bigl(1 - \varepsilon,\; \underbrace{\frac{\varepsilon}{d-1}, \dots, \frac{\varepsilon}{d-1}}_{d-1}\Bigr), \qquad
@@ -107,17 +107,18 @@ where
 \label{eq:q0_exact}
 q_0(\varepsilon) = \frac{1}{d}\Bigl(\sqrt{1 - \varepsilon} + \sqrt{(d - 1)\varepsilon}\Bigr)^2 = \frac{1}{d}\Bigl(1 + 2\sqrt{(d - 1)\varepsilon(1 - \varepsilon)} + (d - 2)\varepsilon\Bigr).
 \end{equation}
+The distribution $p$ degenerates to the uniform distribution $(d^{-1},\dots,d^{-1})$ precisely at $\varepsilon = (d-1)/d$ (where $q_0 = 1$), whereas $q$ is non-uniform for all $\varepsilon \in (0,1)$. Moreover, the family parameter $\varepsilon$ coincides with the maximum-probability deficit $1 - \max_j p_j(\psi_d(\varepsilon))$ if and only if $0 \le \varepsilon \le (d-1)/d$.
 \end{lemma}
 
 \begin{proof}
-The formula for $p$ is immediate from \eqref{eq:psi_eps}. Since $U_{0j} = d^{-1/2}$ for all $j$, $(U\psi_d(\varepsilon))_0 = d^{-1/2}(\sqrt{1-\varepsilon} + \sqrt{(d-1)\varepsilon})$, giving \eqref{eq:q0_exact}. For every $k \ge 1$, orthogonality of row $k$ and row $0$ of $U$ gives $\sum_{j=0}^{d-1} U_{kj} = 0$, hence $\sum_{j=1}^{d-1} U_{kj} = -U_{k0} = -d^{-1/2}$. Therefore
+The formula for $p$ is immediate from \eqref{eq:psi_eps}; we have $1 - \varepsilon \ge \varepsilon/(d-1) \iff \varepsilon \le (d-1)/d$, with equality precisely at $\varepsilon = (d-1)/d$ (where $p$ is uniform). Since $U_{0j} = d^{-1/2}$ for all $j$, $(U\psi_d(\varepsilon))_0 = d^{-1/2}(\sqrt{1-\varepsilon} + \sqrt{(d-1)\varepsilon})$, giving \eqref{eq:q0_exact} and $q_0(\varepsilon) > 1/d$ for all $\varepsilon \in (0,1)$ (with $q_0((d-1)/d) = 1$). For every $k \ge 1$, orthogonality of row $k$ and row $0$ of $U$ gives $\sum_{j=0}^{d-1} U_{kj} = 0$, hence $\sum_{j=1}^{d-1} U_{kj} = -U_{k0} = -d^{-1/2}$. Therefore
 \[
 (U\psi_d(\varepsilon))_k = \frac{1}{\sqrt{d}}\Bigl(\sqrt{1 - \varepsilon} - \sqrt{\frac{\varepsilon}{d-1}}\Bigr) \qquad (1 \le k \le d-1),
 \]
 whose squared modulus is $(1 - q_0(\varepsilon))/(d - 1)$ independently of $k$.
 \end{proof}
 
-Note that for $d = d_1 d_2 \ge 4$, $|\psi_d(\varepsilon)\rangle$ is genuinely entangled across the bipartition $\C^{d_1} \otimes \C^{d_2}$ for every $\varepsilon \in (0, 1 - d^{-1})$: its $d_1 \times d_2$ coefficient matrix has entry $\sqrt{1-\varepsilon}$ at $(0,0)$ and $\sqrt{\varepsilon/(d-1)}$ everywhere else, which has rank $2$ whenever $\sqrt{1-\varepsilon} \neq \sqrt{\varepsilon/(d-1)}$ (i.e.\ $\varepsilon \neq (d-1)/d$).
+Note that for $d = d_1 d_2 \ge 4$, $|\psi_d(\varepsilon)\rangle$ is genuinely entangled across the bipartition $\C^{d_1} \otimes \C^{d_2}$ for every $\varepsilon \in (0, 1 - d^{-1})$: its $d_1 \times d_2$ coefficient matrix has entry $\sqrt{1-\varepsilon}$ at $(0,0)$ and $\sqrt{\varepsilon/(d-1)}$ everywhere else, which has rank $2$ whenever $\varepsilon \in (0,1)$ and $\varepsilon \neq (d-1)/d$.
 
 For a single qubit ($d=2$) with $U = H_2$, every density matrix $\rho = \frac{1}{2}(I + x\sigma_x + y\sigma_y + z\sigma_z)$ ($x^2+y^2+z^2 \le 1$) has $p(\rho) = (\frac{1+z}{2},\frac{1-z}{2})$ and $q(\rho) = (\frac{1+x}{2},\frac{1-x}{2})$. Since $H_\beta(\frac{1+x}{2},\frac{1-x}{2})$ is strictly decreasing in $|x| \in [0,1]$ and $|x| \le \sqrt{1 - z^2}$, the exact lower boundary of the $H_2$ uncertainty diagram over \emph{all} pure and mixed qubit states is the curve
 \begin{equation}
@@ -129,9 +130,9 @@ where $z(h) \in [0,1]$ is the unique solution of $H_\alpha(\frac{1+z}{2},\frac{1
 \section{Extremal Skewness and Universal Single-Factor Lower Bound}
 \label{sec:skewness}
 
-For any vector $a = (a_0,\dots,a_{d-1}) \in \R^d$, write $\overline{a} := \frac{1}{d}\sum_{k=0}^{d-1} a_k$.
+For any vector $a = (a_0,\dots,a_{d-1}) \in \R^d$, write $\overline{a} := \frac{1}{d}\sum_{k=0}^{d-1} a_k$. The extremal sample skewness bound in part (a) below is a classical inequality due to Wilkins \cite{Wilkins44}; we give a self-contained one-line weighted sum-of-squares proof tailored to our Schur-complement analysis in part (b).
 
-\begin{theorem}[Universal extremal skewness and single-factor lower bound]
+\begin{theorem}[Extremal skewness and all-state single-factor lower bound]
 \label{thm:skewness}
 Let $d \ge 2$ be an integer and define the skewness constant
 \begin{equation}
@@ -139,14 +140,14 @@ Let $d \ge 2$ be an integer and define the skewness constant
 \kappa(d) := \frac{d - 2}{\sqrt{d - 1}}.
 \end{equation}
 \begin{enumerate}
-\item[\textup{(a)}] \textbf{\textup{(Extremal Skewness SOS Identity)}} For every $y = (y_0,\dots,y_{d-1}) \in \R^d$ with $\overline{y} = 0$ and $\overline{y^2} \le 1$,
+\item[\textup{(a)}] \textbf{\textup{(Extremal Skewness Weighted SOS Identity)}} For every $y = (y_0,\dots,y_{d-1}) \in \R^d$ with $\overline{y} = 0$ and $\overline{y^2} \le 1$,
 \begin{equation}
 \label{eq:skew_bound}
-\overline{y^3} \le \kappa(d),
+\overline{y^3} \le \kappa(d).
 \end{equation}
-with equality if and only if (up to permutation) $y_0 = \sqrt{d-1}$ and $y_1 = \dots = y_{d-1} = -1/\sqrt{d-1}$.
+For $d = 2$, $\kappa(2) = 0$ and equality holds for every admissible vector $y = (a, -a)$ ($|a| \le 1$). For $d \ge 3$, equality holds if and only if (up to permutation) $y_0 = \sqrt{d-1}$ and $y_1 = \dots = y_{d-1} = -1/\sqrt{d-1}$.
 
-\item[\textup{(b)}] \textbf{\textup{(All-State Single-Factor Lower Bound)}} Let $U \in U(d)$ be any complex Hadamard matrix, let $\beta \in (\tfrac{1}{2}, 1)$, and let $\rho \in \States(\C^d)$ be any (pure or mixed) state with $\varepsilon := 1 - \max_j p_j(\rho)$. If $\varepsilon \le \frac{1}{25(d-1)}$, then
+\item[\textup{(b)}] \textbf{\textup{(All-State Single-Factor Lower Bound)}} Let $U \in U(d)$ be any complex Hadamard matrix, let $\beta \in (\tfrac{1}{2}, 1)$, and let $\rho \in \States(\C^d)$ be any (pure or mixed) state with $\varepsilon := 1 - \max_j p_j(\rho)$. If $\varepsilon \le \frac{1}{25(d-1)}$, then (in nats)
 \begin{equation}
 \label{eq:single_factor_lb}
 H_\beta\bigl(q(\rho)\bigr) \ge \ln d - 2\beta \varepsilon - \frac{2\beta(2\beta - 1)}{3}\,\kappa(d)\,\varepsilon^{3/2} - 75\beta(d - 1)\,\varepsilon^2.
@@ -161,17 +162,17 @@ for all $\varepsilon \in [0, \frac{1}{25(d-1)}]$.
 \end{theorem}
 
 \begin{proof}
-\emph{Proof of (a).} If $\overline{y^2} = 0$, then $y = 0$ and $\overline{y^3} = 0 \le \kappa(d)$ since $d \ge 2$. Otherwise set $\tau := (\overline{y^2})^{1/2} \in (0,1]$ and $z_k := \sqrt{d-1}\, y_k / \tau$, so $\sum_{k=0}^{d-1} z_k = 0$ and $\sum_{k=0}^{d-1} z_k^2 = d(d-1)$. For every $k$, Cauchy-Schwarz on the remaining $d-1$ indices yields
+\emph{Proof of (a).} For $d = 2$, $\overline{y} = 0$ forces $y = (a,-a)$ with $|a| \le 1$, so $\overline{y^3} = 0 = \kappa(2)$ identically. Assume now $d \ge 3$ (so $\kappa(d) > 0$). If $\overline{y^2} = 0$, then $y = 0$ and $\overline{y^3} = 0 < \kappa(d)$. Otherwise set $\tau := (\overline{y^2})^{1/2} \in (0,1]$ and $z_k := \sqrt{d-1}\, y_k / \tau$, so $\sum_{k=0}^{d-1} z_k = 0$ and $\sum_{k=0}^{d-1} z_k^2 = d(d-1)$. For every $k$, Cauchy-Schwarz on the remaining $d-1$ indices yields
 \[
 z_k^2 = \Bigl(-\sum_{j \neq k} z_j\Bigr)^2 \le (d - 1)\sum_{j \neq k} z_j^2 = (d - 1)\bigl(d(d - 1) - z_k^2\bigr),
 \]
-so $d z_k^2 \le d(d-1)^2$, giving $|z_k| \le d - 1$ and in particular $d - 1 - z_k \ge 0$. Now expand the sum-of-squares identity
+so $d z_k^2 \le d(d-1)^2$, giving $|z_k| \le d - 1$ and in particular $d - 1 - z_k \ge 0$. Now expand the weighted sum-of-squares identity
 \begin{equation}
 \label{eq:sos_skew}
 \sum_{k=0}^{d-1} (d - 1 - z_k)(z_k + 1)^2
 = -\sum_{k=0}^{d-1} z_k^3 + (d - 3)\sum_{k=0}^{d-1} z_k^2 + (2d - 3)\sum_{k=0}^{d-1} z_k + d(d - 1).
 \end{equation}
-Substituting $\sum z_k = 0$ and $\sum z_k^2 = d(d-1)$ reduces the right-hand side to $d(d-1)(d-2) - \sum_{k=0}^{d-1} z_k^3$. Since every summand on the left-hand side of \eqref{eq:sos_skew} is non-negative, $\sum_{k=0}^{d-1} z_k^3 \le d(d-1)(d-2)$. Dividing by $d(d-1)^{3/2}$ gives $\overline{y^3} = \tau^3 (d(d-1)^{3/2})^{-1} \sum z_k^3 \le \tau^3 \kappa(d) \le \kappa(d)$. Equality forces $\tau = 1$ and $z_k \in \{d-1, -1\}$ for every $k$; with $\sum z_k = 0$, exactly one entry equals $d-1$ and the rest equal $-1$.
+Substituting $\sum z_k = 0$ and $\sum z_k^2 = d(d-1)$ reduces the right-hand side to $d(d-1)(d-2) - \sum_{k=0}^{d-1} z_k^3$. Since every summand on the left-hand side of \eqref{eq:sos_skew} is non-negative, $\sum_{k=0}^{d-1} z_k^3 \le d(d-1)(d-2)$. Dividing by $d(d-1)^{3/2}$ gives $\overline{y^3} = \tau^3 (d(d-1)^{3/2})^{-1} \sum z_k^3 \le \tau^3 \kappa(d) \le \kappa(d)$. Because $\kappa(d) > 0$ for $d \ge 3$, equality forces $\tau = 1$ and $z_k \in \{d-1, -1\}$ for every $k$; with $\sum z_k = 0$, exactly one entry equals $d-1$ and the remaining $d-1$ entries equal $-1$.
 
 \emph{Proof of (b).} Set $D := d - 1 \ge 1$ and assume $D\varepsilon \le \frac{1}{25}$. If $\varepsilon = 0$, then $\rho = |0\rangle\langle 0|$ (after permuting the $X$-basis so $p_0 = 1$), $q_k = 1/d$, and $H_\beta(q) = \ln d$, so \eqref{eq:single_factor_lb} holds trivially. Assume $\varepsilon > 0$. Permuting the $X$-basis so $p_0 = \max_j p_j = 1 - \varepsilon$ and absorbing diagonal phases into $U$ so $U_{k0} = d^{-1/2}$ for all $k$, write $\rho$ in block form relative to $|0\rangle \oplus |0\rangle^\perp$:
 \[
@@ -257,7 +258,7 @@ R_{d,\beta}(\varepsilon)
 \end{align*}
 \end{proof}
 
-\section{All-Dimension Refutation for \texorpdfstring{$\max(\alpha,\beta) > 3/2$}{max(alpha,beta) > 3/2}}
+\section{All-Dimension Bipartite Refutation for \texorpdfstring{$\max(\alpha,\beta) > 3/2$}{max(alpha,beta) > 3/2}}
 \label{sec:all_dim}
 
 Before proving Theorem~\ref{thm:all_dim_refutation}, we record a clean explicit conversion between $h = H_\alpha(p)$ and $\varepsilon = 1 - \max_j p_j$.
@@ -271,7 +272,7 @@ Let $\alpha > 1$ and let $p$ be any probability distribution on $\{0,\dots,d-1\}
 \label{eq:eps_ub}
 \varepsilon \le \frac{\alpha - 1}{\alpha}\,h + (\alpha - 1)h^2 + \frac{1}{\alpha}h^\alpha.
 \end{equation}
-\item[\textup{(b)}] For the two-valued distribution $p(\psi_d(\varepsilon))$ with $\varepsilon \in [0,\frac{1}{2}]$,
+\item[\textup{(b)}] For the distribution $p(\psi_d(\varepsilon))$ with $\varepsilon \in [0,\frac{1}{2}]$,
 \begin{equation}
 \label{eq:h_ub_sym}
 H_\alpha\bigl(p(\psi_d(\varepsilon))\bigr) \le \frac{\alpha}{\alpha - 1}\varepsilon + \frac{\alpha}{\alpha - 1}\varepsilon^2.
@@ -287,18 +288,18 @@ H_\alpha\bigl(p(\psi_d(\varepsilon))\bigr) \le \frac{\alpha}{\alpha - 1}\varepsi
 
 \begin{theorem}[All-dimension bipartite refutation for $\max(\alpha,\beta) > 3/2$]
 \label{thm:all_dim_refutation}
-Let $d_1, d_2 \ge 2$ be arbitrary integers ($d = d_1 d_2 \ge 4$), let $U_1 \in U(d_1)$ and $U_2 \in U(d_2)$ be arbitrary complex Hadamard matrices, and let $(\alpha,\beta)$ satisfy $\alpha^{-1} + \beta^{-1} = 2$ with $\alpha \in (\tfrac{1}{2},\tfrac{3}{4}) \cup (\tfrac{3}{2},\infty)$. Then Conjecture 1 of \cite{ASMF15} fails for $U = U_1 \otimes U_2$: there exists a pure entangled state $|\psi\rangle \in \C^{d_1} \otimes \C^{d_2}$ whose entropy pair $(H_\alpha(p(\psi)), H_\beta(q(\psi)))$ lies strictly outside (south-west of) the entire bipartite product-state uncertainty diagram
+Let $d_1, d_2 \ge 2$ be arbitrary integers ($d = d_1 d_2 \ge 4$), let $U_1 \in U(d_1)$ and $U_2 \in U(d_2)$ be arbitrary complex Hadamard matrices, and let $(\alpha,\beta)$ satisfy $\alpha^{-1} + \beta^{-1} = 2$ with $\alpha \in (\tfrac{1}{2},\tfrac{3}{4}) \cup (\tfrac{3}{2},\infty)$. Then Conjecture V.6 of \cite{ASMF15} fails for $U = U_1 \otimes U_2$: there exists a pure entangled state $|\psi\rangle \in \C^{d_1} \otimes \C^{d_2}$ whose entropy pair $(H_\alpha(p(\psi)), H_\beta(q(\psi)))$ lies strictly outside (south-west of) the entire bipartite product-state uncertainty diagram
 \begin{multline*}
-\mathcal{D}_{\alpha,\beta}^{\mathrm{prod}}(U_1 \otimes U_2)
+\mathcal{D}_{\alpha,\beta}^{\mathrm{bip}}(U_1 \otimes U_2)
 := \bigl\{(h_1,h_2) \in \R_+^2 : \exists\, \rho_1 \in \States(\C^{d_1}),\,\rho_2 \in \States(\C^{d_2}), \\
 H_\alpha(p(\rho_1 \otimes \rho_2)) \le h_1,\; H_\beta(q(\rho_1 \otimes \rho_2)) \le h_2 \bigr\}.
 \end{multline*}
 \end{theorem}
 
 \begin{proof}
-By swapping the two bases ($U \leftrightarrow U^*$, which exchanges $(\alpha,\beta)$ with $(\beta,\alpha)$), it suffices to assume $\alpha > \tfrac{3}{2}$, so $\beta = \alpha/(2\alpha - 1) \in (\tfrac{1}{2}, \tfrac{3}{4})$ and $2\beta - 1 > 0$. Without loss of generality, dephase $U_1$ and $U_2$ as in \eqref{eq:dephased}.
+By swapping the two bases ($U \leftrightarrow U^*$, which exchanges $(\alpha,\beta)$ with $(\beta,\alpha)$), it suffices to assume $\alpha > \tfrac{3}{2}$, so $\beta = \alpha/(2\alpha - 1) \in (\tfrac{1}{2}, \tfrac{3}{4})$ and $2\beta - 1 > 0$. Without loss of generality, dephase $U_1$ and $U_2$ locally as in \eqref{eq:dephased}.
 
-Let $h > 0$ be sufficiently small that $h \le \min(\frac{1}{2}, \frac{1}{25(d-1)})$, and let $\rho_1 \otimes \rho_2 \in \States(\C^{d_1}) \otimes \States(\C^{d_2})$ be \emph{any} (pure or mixed) product state satisfying $H_\alpha(p(\rho_1 \otimes \rho_2)) = h_1 + h_2 \le h$, where $h_i := H_\alpha(p(\rho_i)) \ge 0$. By Lemma~\ref{lem:h_to_eps}(a), $\varepsilon_i := 1 - \max_j p_j(\rho_i)$ satisfies $\varepsilon_i \le h_i \le h \le \frac{1}{25(d_i - 1)}$ and
+Let $h > 0$ be sufficiently small that $h \le \min(\frac{1}{2}, \frac{1}{25(d-1)})$, and let $\rho_1 \otimes \rho_2 \in \States(\C^{d_1}) \otimes \States(\C^{d_2})$ be \emph{any} (pure or mixed) bipartite product state satisfying $H_\alpha(p(\rho_1 \otimes \rho_2)) = h_1 + h_2 \le h$, where $h_i := H_\alpha(p(\rho_i)) \ge 0$. By Lemma~\ref{lem:h_to_eps}(a), $\varepsilon_i := 1 - \max_j p_j(\rho_i)$ satisfies $\varepsilon_i \le h_i \le h \le \frac{1}{25(d_i - 1)}$ and
 \[
 \varepsilon_i \le \frac{\alpha - 1}{\alpha}\,h_i + (\alpha - 1)h_i^2 + \frac{1}{\alpha}h_i^\alpha \qquad (i = 1,2).
 \]
@@ -310,7 +311,7 @@ H_\beta\bigl(q(\rho_1 \otimes \rho_2)\bigr)
 - \frac{2\beta(2\beta-1)}{3}\bigl(\kappa(d_1)\varepsilon_1^{3/2} + \kappa(d_2)\varepsilon_2^{3/2}\bigr)
 - 75\beta(d-1)(\varepsilon_1^2 + \varepsilon_2^2).
 \end{align*}
-Set $\kappa_{\mathrm{prod}} := \max(\kappa(d_1), \kappa(d_2))$. Because $\varepsilon_1, \varepsilon_2 \ge 0$, we have $\varepsilon_1^{3/2} + \varepsilon_2^{3/2} \le (\varepsilon_1 + \varepsilon_2)^{3/2}$ and $\varepsilon_1^2 + \varepsilon_2^2 \le (\varepsilon_1 + \varepsilon_2)^2$. Substituting the upper bound on $\varepsilon_1 + \varepsilon_2$ from \eqref{eq:eps_ub} (noting $h_1 + h_2 \le h$, $h_1^\alpha + h_2^\alpha \le h^\alpha$, and $h_1^2 + h_2^2 \le h^2$), we obtain uniformly over all product states with $H_\alpha(p(\rho_1\otimes\rho_2)) \le h$:
+Set $\kappa_{\mathrm{prod}} := \max(\kappa(d_1), \kappa(d_2))$. Because $\varepsilon_1, \varepsilon_2 \ge 0$, we have $\varepsilon_1^{3/2} + \varepsilon_2^{3/2} \le (\varepsilon_1 + \varepsilon_2)^{3/2}$ and $\varepsilon_1^2 + \varepsilon_2^2 \le (\varepsilon_1 + \varepsilon_2)^2$. Substituting the upper bound on $\varepsilon_1 + \varepsilon_2$ from \eqref{eq:eps_ub} (noting $h_1 + h_2 \le h$, $h_1^\alpha + h_2^\alpha \le h^\alpha$, and $h_1^2 + h_2^2 \le h^2$), we obtain uniformly over all bipartite product states with $H_\alpha(p(\rho_1\otimes\rho_2)) \le h$:
 \begin{equation}
 \label{eq:prod_asymp_lb}
 H_\beta\bigl(q(\rho_1 \otimes \rho_2)\bigr)
@@ -335,62 +336,80 @@ which holds for all $d_1, d_2 \ge 2$ because $d = d_1 d_2 \ge 4 > d_i \ge 2$ and
 \[
 -\frac{2\beta(2\beta-1)}{3}\bigl(\kappa(d) - \kappa_{\mathrm{prod}}\bigr)\Bigl(\frac{\alpha-1}{\alpha}\Bigr)^{3/2} h^{3/2}
 \]
-dominates $O_{d,\alpha}(h^{\min(\alpha,2)})$ as $h \to 0^+$. Thus for all sufficiently small $h > 0$, the entropy pair $(H_\alpha(p(\psi_d(\varepsilon(h)))),\, H_\beta(q(\psi_d(\varepsilon(h)))))$ lies strictly outside $\mathcal{D}_{\alpha,\beta}^{\mathrm{prod}}(U_1 \otimes U_2)$.
+dominates $O_{d,\alpha}(h^{\min(\alpha,2)})$ as $h \to 0^+$. Thus for all sufficiently small $h > 0$, the entropy pair $(H_\alpha(p(\psi_d(\varepsilon(h)))),\, H_\beta(q(\psi_d(\varepsilon(h)))))$ lies strictly outside $\mathcal{D}_{\alpha,\beta}^{\mathrm{bip}}(U_1 \otimes U_2)$.
 \end{proof}
 
-\section{Complete Non-Shannon Refutation via Maassen-Uffink Collapse and the Critical-Line Dichotomy}
+\section{Complete Refutation for All Finite Dual Pairs (Including Shannon Entropy) and the Critical-Line Dichotomy}
 \label{sec:collapse}
 
-Theorem~\ref{thm:all_dim_refutation} refutes Conjecture 1 in every composite dimension for $\max(\alpha,\beta) > \tfrac{3}{2}$. We now close the remaining non-Shannon window $\alpha \in (\tfrac{1}{2},1)\cup(1,\tfrac{3}{2}]$ completely by showing that on multi-qubit Hadamard operators $H_2^{\otimes m}$, the same symmetric entangled family collapses the uncertainty boundary onto the straight Maassen-Uffink line for \emph{every} $\alpha \neq 1$.
+Theorem~\ref{thm:all_dim_refutation} refutes Conjecture V.6 in every composite dimension for $\max(\alpha,\beta) > \tfrac{3}{2}$. We now close the entire remaining finite dual spectrum $\alpha \in [\tfrac{3}{4},\tfrac{3}{2}]$, including both the critical line $(\tfrac{3}{2},\tfrac{3}{4})$ and the Shannon point $(\alpha,\beta) = (1,1)$, by showing that on multi-qubit Walsh-Hadamard operators $H_2^{\otimes m}$ the symmetric entangled family collapses the uncertainty boundary onto the straight Maassen-Uffink line for \emph{every} finite dual pair $\alpha \in (\tfrac{1}{2},\infty)$. Throughout, write $b(u) := -u\ln u - (1-u)\ln(1-u)$ for the binary Shannon entropy on $[0,1]$.
 
-\begin{theorem}[Universal Maassen-Uffink collapse and critical-line dichotomy]
+\begin{theorem}[Universal Maassen-Uffink collapse, critical-line dichotomy, and Shannon refutation]
 \label{thm:collapse}
 Let $(\alpha,\beta) \in (\tfrac{1}{2},\infty)^2$ satisfy $\alpha^{-1} + \beta^{-1} = 2$.
 \begin{enumerate}
-\item[\textup{(a)}] \textbf{\textup{(Complete Refutation for All Non-Shannon Dual Pairs $\alpha \neq 1$)}} Suppose $\alpha \in (\tfrac{1}{2},1) \cup (1,\infty)$. Without loss of generality assume $\alpha > 1$ (otherwise swap $X \leftrightarrow Y$), and fix any $h_0 \in (0, \ln 2)$. Define the single-qubit Maassen-Uffink excess $\delta_{\alpha,\beta}(t) := f_{H_2}^{(\alpha,\beta)}(t) + t - \ln 2$ on $[0,\ln 2]$. Then
+\item[\textup{(a)}] \textbf{\textup{(Complete Refutation for All Finite Dual Pairs $\alpha \in (\tfrac{1}{2},\infty)$)}} Without loss of generality assume $\alpha \ge 1$ (otherwise swap $X \leftrightarrow Y$), and fix any $h_0 \in (0, \ln 2)$. Define the single-qubit Maassen-Uffink excess $\delta_{\alpha,\beta}(t) := f_{H_2}^{(\alpha,\beta)}(t) + t - \ln 2$ on $[0,\ln 2]$. Then
 \begin{equation}
 \label{eq:c_floor}
-\lim_{t \to 0^+} \frac{\delta_{\alpha,\beta}(t)}{t} = \frac{1}{2\alpha - 1} \in (0, 1),
-\qquad c_{\alpha,\beta}(h_0) := \inf_{t \in (0, h_0]} \frac{\delta_{\alpha,\beta}(t)}{t} > 0,
+\lim_{t \to 0^+} \frac{\delta_{\alpha,\beta}(t)}{t} = \frac{1}{2\alpha - 1} \in (0, 1],
+\qquad c_{\alpha,\beta}(h_0) := \inf_{t \in (0, h_0]} \frac{\delta_{\alpha,\beta}(t)}{t} \in (0,1),
 \end{equation}
-and for \emph{every} $m \ge 1$ and \emph{every} $m$-qubit product state $\rho_1 \otimes \dots \otimes \rho_m \in \States(\C^2)^{\otimes m}$ with $H_\alpha(p(\rho_1 \otimes \dots \otimes \rho_m)) \le h_0$,
+and for \emph{every} $m \ge 1$ and \emph{every} $m$-qubit fully product state $\rho_1 \otimes \dots \otimes \rho_m \in \States(\C^2)^{\otimes m}$ with $h' := H_\alpha(p(\rho_1 \otimes \dots \otimes \rho_m)) \le h_0$,
 \begin{equation}
 \label{eq:prod_uniform_floor}
+H_\alpha(p) + H_\beta(q) - m\ln 2 \ge c_{\alpha,\beta}(h_0) h', \qquad
 H_\beta\bigl(q(\rho_1 \otimes \dots \otimes \rho_m)\bigr) \ge m\ln 2 - \bigl(1 - c_{\alpha,\beta}(h_0)\bigr) h_0.
 \end{equation}
-In contrast, setting $\varepsilon_0 := 1 - \exp(-\frac{\alpha-1}{\alpha} h_0) \in (0, 1 - 2^{-(\alpha-1)/\alpha})$, the $m$-qubit entangled state $|\psi_{2^m}(\varepsilon_0)\rangle$ under $H_2^{\otimes m}$ satisfies
+In contrast, setting $\varepsilon_m := 1 - \exp(-\frac{\alpha-1}{\alpha} h_0)$ for $\alpha > 1$ and $\varepsilon_m := h_0/\ln(2^m - 1)$ for $\alpha = \beta = 1$ ($m \ge 3$), the $m$-qubit entangled state $|\psi_{2^m}(\varepsilon_m)\rangle$ under $H_2^{\otimes m}$ satisfies
 \begin{equation}
 \label{eq:ent_collapse}
-\lim_{m \to \infty} H_\alpha\bigl(p(\psi_{2^m}(\varepsilon_0))\bigr) = h_0, \qquad
-\lim_{m \to \infty} \Bigl(H_\beta\bigl(q(\psi_{2^m}(\varepsilon_0))\bigr) - m\ln 2\Bigr) = -h_0.
+\lim_{m \to \infty} H_\alpha\bigl(p(\psi_{2^m}(\varepsilon_m))\bigr) = h_0, \qquad
+\lim_{m \to \infty} \Bigl(H_\beta\bigl(q(\psi_{2^m}(\varepsilon_m))\bigr) - m\ln 2\Bigr) = -h_0.
 \end{equation}
-Consequently, for all sufficiently large $m \ge m_0(\alpha, h_0)$, the entropy pair of $|\psi_{2^m}(\varepsilon_0')\rangle$ (with $h_0' \in (0,h_0)$ chosen slightly below $h_0$) lies strictly outside the $m$-qubit product uncertainty diagram of $H_2^{\otimes m}$; by induction on $m$, the bipartite Conjecture 1 of \cite{ASMF15} fails for at least one bipartition $H_2 \otimes H_2^{\otimes(k-1)}$ ($2 \le k \le m_0(\alpha,h_0)$).
+Consequently, for all sufficiently large $m \ge m_0(\alpha, h_0)$, the entropy pair of $|\psi_{2^m}(\varepsilon_m')\rangle$ (built with $h_0' \in ((1-c_{\alpha,\beta}(h_0))h_0, h_0)$) lies strictly outside the $m$-qubit fully product uncertainty diagram of $H_2^{\otimes m}$; by induction on $m$, bipartite Conjecture V.6 of \cite{ASMF15} fails for at least one bipartition $H_2 \otimes H_2^{\otimes(k-1)}$ ($2 \le k \le m_0(\alpha,h_0)$).
 
-\item[\textup{(b)}] \textbf{\textup{(Exact Critical-Line Dichotomy at $(\alpha,\beta) = (\tfrac{3}{2},\tfrac{3}{4})$)}} At $\alpha = \tfrac{3}{2}$, $\beta = \tfrac{3}{4}$ (and symmetrically $(\tfrac{3}{4},\tfrac{3}{2})$), define $g(d) := (d+2)/\sqrt{d-1}$ for $d \ge 2$. Every $m$-qubit product state $\rho_1 \otimes \dots \otimes \rho_m$ under $H_2^{\otimes m}$ with $H_{3/2}(p) \le h$ obeys
+\item[\textup{(b)}] \textbf{\textup{(Critical-Line Concavity and Local Symmetric-Family Dichotomy at $(\tfrac{3}{2},\tfrac{3}{4})$)}} At $(\alpha,\beta) = (\tfrac{3}{2},\tfrac{3}{4})$ (and symmetrically $(\tfrac{3}{4},\tfrac{3}{2})$), the single-qubit boundary $f_{H_2}^{(3/2,3/4)}$ is strictly concave on $[0,\ln 2]$, so every $m$-qubit fully product state with $h = H_{3/2}(p) \in [0, m\ln 2]$ satisfies the exact lower bound
+\begin{equation}
+\label{eq:exact_prod_crit}
+H_{3/4}\bigl(q(\rho_1 \otimes \dots \otimes \rho_m)\bigr) \ge (m - 1 - k)\ln 2 + f_{H_2}^{(3/2,3/4)}(r),
+\end{equation}
+where $k = \lfloor h/\ln 2 \rfloor \in \{0,\dots,m-1\}$ (taking $k = m-1$ if $h = m\ln 2$) and $r = h - k\ln 2$. In the small-$h$ regime ($h \to 0^+$), every $m$-qubit fully product state with $H_{3/2}(p) \le h$ obeys
 \begin{equation}
 \label{eq:crit_prod_lb}
-H_{3/4}\bigl(q(\rho_1 \otimes \dots \otimes \rho_m)\bigr) \ge m\ln 2 - \frac{1}{2} h - \Bigl(\frac{h}{3}\Bigr)^{3/2} - O(h^2) \qquad (h \to 0^+),
+H_{3/4}\bigl(q(\rho_1 \otimes \dots \otimes \rho_m)\bigr) \ge m\ln 2 - \frac{1}{2} h - \Bigl(\frac{h}{3}\Bigr)^{3/2} - O(h^2),
 \end{equation}
-whereas $|\psi_{2^m}(\varepsilon(h))\rangle$ with $H_{3/2}(p(\psi_{2^m}(\varepsilon(h)))) = h$ obeys
+whereas $|\psi_{2^m}(\varepsilon(h))\rangle$ with $H_{3/2}(p(\psi_{2^m}(\varepsilon(h)))) = h$ obeys (with $g(d) := (d+2)/\sqrt{d-1}$)
 \begin{equation}
 \label{eq:crit_ent_exp}
 H_{3/4}\bigl(q(\psi_{2^m}(\varepsilon(h)))\bigr) = m\ln 2 - \frac{1}{2} h - \frac{g(2^m)}{4}\Bigl(\frac{h}{3}\Bigr)^{3/2} + O_m(h^2).
 \end{equation}
-Since $(d+2)^2 - 16(d-1) = (d-2)(d-10)$, we have $g(2^m) > 4$ if and only if $2^m \ge 11$, i.e.\ $m \ge 4$. Hence at $(\tfrac{3}{2},\tfrac{3}{4})$, $|\psi_{2^m}(\varepsilon)\rangle$ fails to beat $m$-qubit product states as $\varepsilon \to 0^+$ for $m \in \{2,3\}$, and unconditionally refutes the $m$-qubit product reduction (hence bipartite Conjecture 1 by induction) for every $m \ge 4$ ($d \ge 16$).
+Since $(d+2)^2 - 16(d-1) = (d-2)(d-10)$, we have $g(2^m) > 4 \iff 2^m \ge 11 \iff m \ge 4$. Hence for the small-$\varepsilon$ symmetric-family comparison at $(\tfrac{3}{2},\tfrac{3}{4})$, $|\psi_{2^m}(\varepsilon)\rangle$ yields no violation for $m \in \{2,3\}$ (which does not exclude other entangled families or finite parameters) and unconditionally refutes the $m$-qubit fully product reduction (hence bipartite Conjecture V.6 by induction) for every $m \ge 4$ ($d \ge 16$).
+
+\item[\textup{(c)}] \textbf{\textup{(Shannon Strict Concavity and Exact Finite Counterexample at $(\alpha,\beta) = (1,1)$)}} At Shannon entropy $(\alpha,\beta) = (1,1)$, the single-qubit boundary $f_{H_2}^{(1,1)}$ is strictly concave on $[0,\ln 2]$, so every $m$-qubit fully product state with $h = H_1(p) \in [0, m\ln 2]$ satisfies the exact lower bound
+\begin{equation}
+\label{eq:exact_prod_shannon}
+H_1\bigl(q(\rho_1 \otimes \dots \otimes \rho_m)\bigr) \ge (m - 1 - k)\ln 2 + f_{H_2}^{(1,1)}(r),
+\end{equation}
+with peak single-qubit excess $\Delta_\infty^{(1,1)} = 2\,b\bigl(\frac{2+\sqrt{2}}{4}\bigr) - \ln 2 \approx 0.1398438808$ nats attained uniquely at $h_* = b\bigl(\frac{2+\sqrt{2}}{4}\bigr) \approx 0.4164955307$ nats. In particular, at $m = 64$ ($d = 2^{64}$) and $\varepsilon = \tfrac{1}{128}$, the entangled state $|\psi_{2^{64}}(\tfrac{1}{128})\rangle$ strictly violates \eqref{eq:exact_prod_shannon}:
+\begin{equation}
+\label{eq:shannon_64_chain}
+H_1(p) < b\Bigl(\frac{1}{128}\Bigr) + \frac{1}{2}\ln 2 < b\Bigl(\frac{4}{29}\Bigr) < b\Bigl(\frac{9}{58}\Bigr) = f_{H_2}^{(1,1)}\Bigl(b\Bigl(\frac{4}{29}\Bigr)\Bigr),
+\end{equation}
+and consequently $H_1(q(\psi_{2^{64}}(\tfrac{1}{128}))) < 63\ln 2 + b(\frac{1}{128}) + \frac{1}{2}\ln 2 < 63\ln 2 + b(\frac{9}{58}) \le H_1(q_{\mathrm{prod}})$ for every $64$-qubit fully product state with $H_1(p) \le H_1(p(\psi_{2^{64}}(\tfrac{1}{128})))$ (exact gap $-0.0479101660$ nats; certified separation $> 0.03931$ nats). By induction, bipartite Conjecture V.6 fails for at least one bipartition $H_2 \otimes H_2^{\otimes(k-1)}$ ($2 \le k \le 64$) at Shannon entropy.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\emph{Proof of (a).} For a qubit ($d=2$) with $p = (1-\varepsilon, \varepsilon)$ and $q = (\frac{1}{2}+\sqrt{\varepsilon(1-\varepsilon)}, \frac{1}{2}-\sqrt{\varepsilon(1-\varepsilon)})$, we have $t = H_\alpha(p) = \frac{\alpha}{\alpha-1}\varepsilon + O(\varepsilon^{\min(\alpha,2)})$ and $f_{H_2}^{(\alpha,\beta)}(t) = \ln 2 - 2\beta\varepsilon + O(\varepsilon^2)$. Using $\beta = \alpha/(2\alpha-1)$,
+\emph{Proof of (a).} For a single qubit ($d=2$) with $p = (1-\varepsilon, \varepsilon)$ and $q = (\frac{1}{2}+\sqrt{\varepsilon(1-\varepsilon)}, \frac{1}{2}-\sqrt{\varepsilon(1-\varepsilon)})$, we have $f_{H_2}^{(\alpha,\beta)}(t) = \ln 2 - 2\beta\varepsilon + O(\varepsilon^2)$ for all $\beta \in (\tfrac{1}{2},1]$ (by Theorem~\ref{thm:skewness}(b) for $\beta < 1$, and direct expansion of $b(\frac{1}{2}+\sqrt{\varepsilon(1-\varepsilon)}) = \ln 2 - 2\varepsilon + O(\varepsilon^2)$ at $\beta = 1$). For $\alpha > 1$, $t = H_\alpha(p) = \frac{\alpha}{\alpha-1}\varepsilon + O(\varepsilon^{\min(\alpha,2)})$ and $\beta = \alpha/(2\alpha-1)$, so
 \[
 \lim_{t \to 0^+} \frac{\delta_{\alpha,\beta}(t)}{t}
 = 1 - 2\beta\frac{\alpha-1}{\alpha}
 = 1 - \frac{2\alpha-2}{2\alpha-1}
 = \frac{1}{2\alpha - 1} \in (0, 1).
 \]
-By Theorem 1 of \cite{ASMF15} (the exact equality characterization of the Maassen-Uffink bound), equality in $H_\alpha(p(\rho)) + H_\beta(q(\rho)) = \ln 2$ for $H_2$ holds if and only if $|\operatorname{supp}(p)||\operatorname{supp}(q)| = 2$, i.e.\ $t \in \{0,\ln 2\}$. Thus $\delta_{\alpha,\beta}(t) > 0$ on $(0,\ln 2)$. Because $t \mapsto \delta_{\alpha,\beta}(t)/t$ extends continuously to $[0,h_0]$ with strictly positive values throughout $[0,h_0]$, its infimum $c_{\alpha,\beta}(h_0)$ is strictly positive, and $c_{\alpha,\beta}(h_0) \le (2\alpha-1)^{-1} < 1$.
+For $\alpha = \beta = 1$, $t = b(\varepsilon) = \varepsilon\ln(1/\varepsilon) + O(\varepsilon)$, so $\lim_{t \to 0^+} \delta_{1,1}(t)/t = 1 = (2\alpha-1)^{-1}$. Restricting to the optimal qubit lower boundary $f_{H_2}^{(\alpha,\beta)}(t)$, Theorem IV.1 of \cite{ASMF15} (the equality characterization of the Maassen-Uffink bound) states that an optimal state realizing $(t, f_{H_2}^{(\alpha,\beta)}(t))$ satisfies $t + f_{H_2}^{(\alpha,\beta)}(t) = \ln 2$ if and only if $|\operatorname{supp}(p)||\operatorname{supp}(q)| = 2$, which occurs on the optimal curve exclusively at the pure basis endpoints $t \in \{0,\ln 2\}$ (note that mixed states such as $\frac{1}{2}I$ have $t = \ln 2$ and $H_\beta(q) = \ln 2 > 0$, strictly above the boundary). Thus $\delta_{\alpha,\beta}(t) > 0$ on $(0,\ln 2)$. Because $t \mapsto \delta_{\alpha,\beta}(t)/t$ extends continuously to $[0,h_0]$ with strictly positive values throughout $[0,h_0]$, its infimum $c_{\alpha,\beta}(h_0)$ is strictly positive, and $c_{\alpha,\beta}(h_0) \le \delta_{\alpha,\beta}(h_0)/h_0 < 1$ since $f_{H_2}^{(\alpha,\beta)}(h_0) < \ln 2$.
 
-Now let $\rho_1 \otimes \dots \otimes \rho_m$ be any $m$-qubit product state with $h' := \sum_{i=1}^m h_i \le h_0$ ($h_i = H_\alpha(p(\rho_i)) \in [0,h_0]$). Then
+Now let $\rho_1 \otimes \dots \otimes \rho_m$ be any $m$-qubit fully product state with $h' := \sum_{i=1}^m h_i \le h_0$ ($h_i = H_\alpha(p(\rho_i)) \in [0,h_0]$). Then
 \begin{align*}
 H_\beta\bigl(q(\rho_1 \otimes \dots \otimes \rho_m)\bigr)
 &\ge \sum_{i=1}^m f_{H_2}^{(\alpha,\beta)}(h_i)
@@ -399,9 +418,11 @@ H_\beta\bigl(q(\rho_1 \otimes \dots \otimes \rho_m)\bigr)
 = m\ln 2 - \bigl(1 - c_{\alpha,\beta}(h_0)\bigr) h' \\
 &\ge m\ln 2 - \bigl(1 - c_{\alpha,\beta}(h_0)\bigr) h_0,
 \end{align*}
-proving \eqref{eq:prod_uniform_floor}.
+proving both inequalities in \eqref{eq:prod_uniform_floor}.
 
-Next consider $|\psi_d(\varepsilon_0)\rangle$ with $d = 2^m$ and $\varepsilon_0 = 1 - e^{-\frac{\alpha-1}{\alpha} h_0} \in (0,1)$. Because $\alpha > 1$, $(d-1)^{1-\alpha} \to 0$ as $d \to \infty$, so
+Next consider $|\psi_d(\varepsilon_m)\rangle$ with $d = 2^m$ and $D = d - 1$.
+\begin{itemize}
+\item \emph{Case $\alpha > 1$:} With fixed $\varepsilon_0 = 1 - e^{-\frac{\alpha-1}{\alpha} h_0} \in (0,1)$, we have $(d-1)^{1-\alpha} \to 0$ as $d \to \infty$, so
 \[
 H_\alpha\bigl(p(\psi_d(\varepsilon_0))\bigr)
 = \frac{1}{1-\alpha}\ln\bigl((1-\varepsilon_0)^\alpha + (d-1)^{1-\alpha}\varepsilon_0^\alpha\bigr)
@@ -411,34 +432,98 @@ From \eqref{eq:q0_exact}, $q_0(\varepsilon_0) = \varepsilon_0 + O(d^{-1/2}) \to 
 \begin{align*}
 H_\beta\bigl(q(\psi_d(\varepsilon_0))\bigr) - m\ln 2
 &= \frac{1}{1-\beta}\ln\Bigl(q_0(\varepsilon_0)^\beta d^{\beta-1} + \Bigl(\frac{d-1}{d}\Bigr)^{1-\beta}\bigl(1 - q_0(\varepsilon_0)\bigr)^\beta\Bigr) \\
-&\xrightarrow{d \to \infty} \frac{\beta}{1-\beta}\ln(1-\varepsilon_0) = -\frac{\alpha}{\alpha-1}\ln(1-\varepsilon_0) = -h_0,
+&\xrightarrow{d \to \infty} \frac{\beta}{1-\beta}\ln(1-\varepsilon_0) = \frac{\alpha}{\alpha-1}\ln(1-\varepsilon_0) = -h_0.
 \end{align*}
-proving \eqref{eq:ent_collapse}. Choosing $h_0' = h_0 - \eta$ with $0 < \eta < \frac{1}{2} c_{\alpha,\beta}(h_0) h_0$ and $\varepsilon_0' = 1 - e^{-\frac{\alpha-1}{\alpha}h_0'}$, for all sufficiently large $m$ we have simultaneously $H_\alpha(p(\psi_{2^m}(\varepsilon_0'))) < h_0$ and
+\item \emph{Case $\alpha = \beta = 1$ (Shannon):} Set $\varepsilon_m := h_0/\ln D$. For $m \ge 3$, $\ln D \ge \ln 7 > \ln 2 > h_0$, so $\varepsilon_m \in (0, \frac{1}{2}) \subset (0, 1 - d^{-1})$ and $\varepsilon_m \to 0$ as $m \to \infty$. By Lemma~\ref{lem:two_val},
 \[
-H_\beta\bigl(q(\psi_{2^m}(\varepsilon_0'))\bigr) < m\ln 2 - h_0' + \frac{1}{2}\bigl(c_{\alpha,\beta}(h_0)h_0 - \eta\bigr) < m\ln 2 - \bigl(1 - c_{\alpha,\beta}(h_0)\bigr) h_0,
+H_1\bigl(p(\psi_d(\varepsilon_m))\bigr) = b(\varepsilon_m) + \varepsilon_m \ln D = h_0 + b(\varepsilon_m) \xrightarrow{m \to \infty} h_0.
 \]
-so $|\psi_{2^m}(\varepsilon_0')\rangle$ lies strictly outside the $m$-qubit product uncertainty diagram of $H_2^{\otimes m}$. Finally, if bipartite Conjecture 1 held for every $H_2 \otimes H_2^{\otimes(k-1)}$ ($2 \le k \le m$), then applying it inductively $m-1$ times to any $m$-qubit state would produce an $m$-qubit product state with the exact same entropy pair, a contradiction.
+From \eqref{eq:q0_exact}, $q_0(\varepsilon_m) = \varepsilon_m + d^{-1}(1 - 2\varepsilon_m + 2\sqrt{D\varepsilon_m(1-\varepsilon_m)})$, so $q_0(\varepsilon_m) \to 0$ and $(q_0(\varepsilon_m) - \varepsilon_m)\ln D = O(d^{-1/2}(\ln d)^{1/2}) \to 0$. Hence
+\[
+H_1\bigl(q(\psi_d(\varepsilon_m))\bigr) - m\ln 2
+= b(q_0(\varepsilon_m)) - q_0(\varepsilon_m)\ln D + \ln\frac{D}{d}
+\xrightarrow{m \to \infty} -h_0.
+\]
+\end{itemize}
+This proves \eqref{eq:ent_collapse} for all $\alpha \ge 1$. Choosing $h_0' = h_0 - \eta$ with $0 < \eta < \frac{1}{2} c_{\alpha,\beta}(h_0) h_0$ (so $h_0' \in (0,h_0)$) and defining $\varepsilon_m'$ from $h_0'$, for all sufficiently large $m$ we have simultaneously $H_\alpha(p(\psi_{2^m}(\varepsilon_m'))) < h_0$ and
+\[
+H_\beta\bigl(q(\psi_{2^m}(\varepsilon_m'))\bigr) < m\ln 2 - h_0' + \frac{1}{2}\bigl(c_{\alpha,\beta}(h_0)h_0 - \eta\bigr) < m\ln 2 - \bigl(1 - c_{\alpha,\beta}(h_0)\bigr) h_0,
+\]
+so $|\psi_{2^m}(\varepsilon_m')\rangle$ lies strictly outside the $m$-qubit fully product uncertainty diagram of $H_2^{\otimes m}$. Finally, if bipartite Conjecture V.6 held for every $H_2 \otimes H_2^{\otimes(k-1)}$ ($2 \le k \le m$), then applying it inductively $m-1$ times to any $m$-qubit state would produce an $m$-qubit fully product state with the exact same entropy pair, a contradiction.
 
-\emph{Proof of (b).} For $\alpha = \tfrac{3}{2}$, $\beta = \tfrac{3}{4}$ on a single qubit ($d=2$), expanding $h_i = -2\ln((1-\varepsilon_i)^{3/2} + \varepsilon_i^{3/2}) = 3\varepsilon_i - 2\varepsilon_i^{3/2} + O(\varepsilon_i^2)$ gives $\varepsilon_i = \frac{h_i}{3} + \frac{2}{3}(\frac{h_i}{3})^{3/2} + O(h_i^2)$. Since $\kappa(2) = 0$, $f_{H_2}^{(3/2,3/4)}(h_i) = \ln 2 - \frac{3}{2}\varepsilon_i + O(\varepsilon_i^2) = \ln 2 - \frac{1}{2}h_i - (\frac{h_i}{3})^{3/2} + O(h_i^2)$. Summing over $i = 1,\dots,m$ with $\sum_{i=1}^m h_i \le h$ and using $\sum h_i^{3/2} \le h^{3/2}$ and $\sum h_i^2 \le h^2$ yields \eqref{eq:crit_prod_lb}, which is attained by the $m$-qubit product state $|\psi_2(\varepsilon_1)\rangle \otimes |0\rangle^{\otimes(m-1)}$ with $H_{3/2}(p(\psi_2(\varepsilon_1))) = h$.
+\emph{Proof of (b).} To prove strict concavity of $f_{H_2}^{(3/2,3/4)}$, write $z = \cos\theta$, $x = \sin\theta$ ($\theta \in (0,\frac{\pi}{2})$), set $t = \tan(\theta/2) \in (0,1)$, and define the rationalizing parameter $u := \sqrt{(1-t)/(1+t)} \in (0,1)$, so $t = (1-u^2)/(1+u^2)$. Then
+\[
+\frac{1+z}{2} = \frac{(1+u^2)^2}{2(1+u^4)}, \quad
+\frac{1-z}{2} = \frac{(1-u^2)^2}{2(1+u^4)}, \quad
+\frac{1+x}{2} = \frac{1}{1+u^4}, \quad
+\frac{1-x}{2} = \frac{u^4}{1+u^4}.
+\]
+Substituting into \eqref{eq:renyi_def} yields the rational-logarithm representation
+\[
+h(u) = \ln 2 + 3\ln(1+u^4) - 2\ln(1+3u^4), \qquad
+f_{H_2}^{(3/2,3/4)}(h(u)) = 4\ln(1+u^3) - 3\ln(1+u^4).
+\]
+Differentiating with respect to $u \in (0,1)$ gives
+\[
+\frac{dh}{du} = -\frac{12 u^3(1-u^4)}{(1+u^4)(1+3u^4)} < 0, \qquad
+\frac{df}{du} = \frac{12 u^2(1-u)}{(1+u^3)(1+u^4)} > 0,
+\]
+and therefore $\frac{df}{dh} = -\frac{N(u)}{D(u)}$, where $N(u) := 1 + 3u^4$ and $D(u) := u(1+u)(1+u^2)(1+u^3)$. Direct polynomial expansion yields
+\begin{align*}
+P_{10}(u) &:= D'(u)N(u) - D(u)N'(u) \\
+&= 9u^{10} + 6u^9 + 3u^8 + 4u^6 - 4u^4 + 8u^3 + 3u^2 + 2u + 1 \\
+&= 9u^{10} + 6u^9 + 3u^8 + 4u^6 + 4u^3(1-u) + 4u^3 + 3u^2 + 2u + 1 > 0 \qquad (\forall u \in (0,1)).
+\end{align*}
+Hence $\frac{d^2 f}{dh^2} = \frac{P_{10}(u)}{D(u)^2 (dh/du)} < 0$ on $(0,1)$, so $f_{H_2}^{(3/2,3/4)}$ is strictly concave on $[0,\ln 2]$. Minimizing $\sum_{i=1}^m f_{H_2}^{(3/2,3/4)}(h_i)$ over the polytope $\{h_i \in [0,\ln 2] : \sum h_i = h\}$ is attained at an extreme point (at most one coordinate in $(0,\ln 2)$), proving \eqref{eq:exact_prod_crit}.
 
-For $|\psi_d(\varepsilon)\rangle$ ($d = 2^m$), $h = H_{3/2}(p) = -2\ln((1-\varepsilon)^{3/2} + (d-1)^{-1/2}\varepsilon^{3/2}) = 3\varepsilon - \frac{2}{\sqrt{d-1}}\varepsilon^{3/2} + O(\varepsilon^2)$, so $\varepsilon = \frac{h}{3} + \frac{2}{3\sqrt{d-1}}(\frac{h}{3})^{3/2} + O(h^2)$. Substituting into Theorem~\ref{thm:skewness}(b) at $\beta = \tfrac{3}{4}$ (where $\frac{2\beta(2\beta-1)}{3} = \frac{1}{4}$) gives
+For the small-$h$ expansion on a single qubit ($d=2$), $h_i = -2\ln((1-\varepsilon_i)^{3/2} + \varepsilon_i^{3/2}) = 3\varepsilon_i - 2\varepsilon_i^{3/2} + O(\varepsilon_i^2)$ gives $\varepsilon_i = \frac{h_i}{3} + \frac{2}{3}(\frac{h_i}{3})^{3/2} + O(h_i^2)$. Since $\kappa(2) = 0$, $f_{H_2}^{(3/2,3/4)}(h_i) = \ln 2 - \frac{3}{2}\varepsilon_i + O(\varepsilon_i^2) = \ln 2 - \frac{1}{2}h_i - (\frac{h_i}{3})^{3/2} + O(h_i^2)$. Summing over $i = 1,\dots,m$ with $\sum_{i=1}^m h_i \le h$ and using $\sum h_i^{3/2} \le h^{3/2}$ and $\sum h_i^2 \le h^2$ yields \eqref{eq:crit_prod_lb}, which is attained by the $m$-qubit fully product state $|\psi_2(\varepsilon_1)\rangle \otimes |0\rangle^{\otimes(m-1)}$ with $H_{3/2}(p(\psi_2(\varepsilon_1))) = h$. For $|\psi_d(\varepsilon)\rangle$ ($d = 2^m$), $h = H_{3/2}(p) = -2\ln((1-\varepsilon)^{3/2} + (d-1)^{-1/2}\varepsilon^{3/2}) = 3\varepsilon - \frac{2}{\sqrt{d-1}}\varepsilon^{3/2} + O(\varepsilon^2)$, so $\varepsilon = \frac{h}{3} + \frac{2}{3\sqrt{d-1}}(\frac{h}{3})^{3/2} + O(h^2)$. Substituting into Theorem~\ref{thm:skewness}(b) at $\beta = \tfrac{3}{4}$ (where $\frac{2\beta(2\beta-1)}{3} = \frac{1}{4}$) gives
 \begin{align*}
 H_{3/4}\bigl(q(\psi_d(\varepsilon))\bigr)
 &= \ln d - \frac{3}{2}\varepsilon - \frac{d-2}{4\sqrt{d-1}}\varepsilon^{3/2} + O_d(\varepsilon^2) \\
 &= \ln d - \frac{1}{2}h - \Bigl(\frac{1}{\sqrt{d-1}} + \frac{d-2}{4\sqrt{d-1}}\Bigr)\Bigl(\frac{h}{3}\Bigr)^{3/2} + O_d(h^2),
 \end{align*}
-which simplifies to \eqref{eq:crit_ent_exp} since $\frac{1}{\sqrt{d-1}} + \frac{d-2}{4\sqrt{d-1}} = \frac{d+2}{4\sqrt{d-1}} = \frac{g(d)}{4}$. The identity $(d+2)^2 - 16(d-1) = (d-2)(d-10)$ shows $g(d) > 4 \iff d \ge 11$ for $d \ge 2$, completing the proof.
+which simplifies to \eqref{eq:crit_ent_exp} since $\frac{1}{\sqrt{d-1}} + \frac{d-2}{4\sqrt{d-1}} = \frac{d+2}{4\sqrt{d-1}} = \frac{g(d)}{4}$. The identity $(d+2)^2 - 16(d-1) = (d-2)(d-10)$ shows $g(d) > 4 \iff d \ge 11$ for $d \ge 2$.
+
+\emph{Proof of (c).} At Shannon entropy $(\alpha,\beta) = (1,1)$, write $z = \cos\theta$, $x = \sin\theta$ ($\theta \in (0,\frac{\pi}{2})$), so $h(\theta) = b(\frac{1+\cos\theta}{2})$ and $f(\theta) = b(\frac{1+\sin\theta}{2})$. Since $\frac{d}{du}b(\frac{1+u}{2}) = -\operatorname{atanh}(u)$, we have
+\[
+\frac{dh}{d\theta} = \sin\theta\,\operatorname{atanh}(\cos\theta) > 0, \qquad
+\frac{df}{d\theta} = -\cos\theta\,\operatorname{atanh}(\sin\theta) < 0,
+\]
+and hence
+\[
+\frac{df}{dh} = -\frac{A(\sin\theta)}{A(\cos\theta)}, \qquad A(u) := \frac{\operatorname{atanh}(u)}{u} = \sum_{n=0}^\infty \frac{u^{2n}}{2n+1}.
+\]
+Because $A(u)$ is strictly positive and strictly increasing on $(0,1)$, as $\theta$ increases on $(0,\frac{\pi}{2})$, $A(\sin\theta)$ strictly increases and $A(\cos\theta)$ strictly decreases; thus $df/dh$ is strictly decreasing in $h$, proving strict concavity of $f_{H_2}^{(1,1)}$ on $[0,\ln 2]$ and hence the exact extreme-point product lower bound \eqref{eq:exact_prod_shannon}. Moreover, $df/dh = -1 \iff \sin\theta = \cos\theta \iff \theta = \frac{\pi}{4}$, yielding $h_* = f(h_*) = b(\frac{2+\sqrt{2}}{4})$ and $\Delta_\infty^{(1,1)} = 2h_* - \ln 2$.
+
+Finally, take $m = 64$, $d = 2^{64}$, $D = 2^{64} - 1$, and $\varepsilon = \frac{1}{128}$. Using $\ln D < 64\ln 2$, we have
+\[
+H_1\bigl(p(\psi_d(\tfrac{1}{128}))\bigr) = b\Bigl(\frac{1}{128}\Bigr) + \frac{1}{128}\ln D < b\Bigl(\frac{1}{128}\Bigr) + \frac{1}{2}\ln 2.
+\]
+By Lemma~\ref{lem:two_val}, $q_0(\frac{1}{128}) > \frac{1}{128} > \frac{1}{d}$. Because $\frac{d}{du}(b(u) + (1-u)\ln D) = \ln\frac{1-u}{Du} < 0$ for all $u \in (\frac{1}{d},1)$, we have
+\[
+H_1\bigl(q(\psi_d(\tfrac{1}{128}))\bigr) = b(q_0) + (1 - q_0)\ln D < b\Bigl(\frac{1}{128}\Bigr) + \frac{127}{128}\ln D < 63\ln 2 + b\Bigl(\frac{1}{128}\Bigr) + \frac{1}{2}\ln 2.
+\]
+Now observe the exact Pythagorean triple $20^2 + 21^2 = 29^2$: taking $z = \frac{21}{29}$ gives $x = \sqrt{1 - z^2} = \frac{20}{29}$, so $\frac{1-z}{2} = \frac{4}{29}$, $\frac{1-x}{2} = \frac{9}{58}$, and $f_{H_2}^{(1,1)}(b(\frac{4}{29})) = b(\frac{9}{58})$. Since $0 < \frac{4}{29} = \frac{8}{58} < \frac{9}{58} < \frac{1}{2}$, monotonicity of $b$ gives $b(\frac{4}{29}) < b(\frac{9}{58})$. Multiplying the single inequality $b(\frac{1}{128}) + \frac{1}{2}\ln 2 < b(\frac{4}{29})$ by $128 \cdot 29 = 3712$ and exponentiating shows it is equivalent to the exact integer-power inequality
+\begin{equation}
+\label{eq:shannon_int_cert}
+2^{28864} \cdot 5^{6400} < 29^{3712} \cdot 127^{3683},
+\end{equation}
+which holds strictly with a $48$-bit margin (certified in pure integer arithmetic in Appendix~\ref{app:verify}). Combining \eqref{eq:shannon_64_chain} with strict monotonicity of $f_{H_2}^{(1,1)}$ in \eqref{eq:exact_prod_shannon} gives
+\[
+H_1\bigl(q(\psi_{2^{64}}(\tfrac{1}{128}))\bigr) < 63\ln 2 + f_{H_2}^{(1,1)}\bigl(H_1(p(\psi_{2^{64}}(\tfrac{1}{128})))\bigr),
+\]
+refuting the $64$-qubit fully product reduction (and hence bipartite Conjecture V.6 for at least one $2 \le k \le 64$).
 \end{proof}
 
-\begin{remark}[Why the Shannon point $(\alpha,\beta)=(1,1)$ escapes this mechanism]
+\begin{remark}[Fixed-$\varepsilon$ contrast at Shannon entropy and compatibility with Schwonnek \cite{Schwonnek18}]
 \label{rem:shannon}
-At $\alpha = \beta = 1$, the term $(d-1)^{1-\alpha}$ equals $1$ instead of decaying to $0$, and the Shannon entropy $H_1(p(\psi_d(\varepsilon))) = -(1-\varepsilon)\ln(1-\varepsilon) - \varepsilon\ln\varepsilon + \varepsilon\ln(d-1)$ acquires a diverging $+\varepsilon\ln(d-1)$ penalty as $d \to \infty$ (and as $\varepsilon \to 0^+$, $\varepsilon\ln(1/\varepsilon)$ dominates $\varepsilon^{3/2}$). Thus neither the small-$\varepsilon$ skewness dominance (Theorem~\ref{thm:all_dim_refutation}) nor the large-$m$ Maassen-Uffink collapse (Theorem~\ref{thm:collapse}) occurs at $\alpha = \beta = 1$. This explains why the numerical sampling at Shannon entropy in \cite{ASMF15} did not detect any violation of Conjecture 1, whereas every non-Shannon dual pair $(\alpha,\beta) \neq (1,1)$ violates it.
+For a \emph{fixed} $\varepsilon \in (0,1)$ independent of $d$, the Shannon entropy $H_1(p(\psi_d(\varepsilon))) = b(\varepsilon) + \varepsilon\ln(d-1)$ diverges as $d \to \infty$ (and as $\varepsilon \to 0^+$, $\varepsilon\ln(1/\varepsilon)$ dominates $\varepsilon^{3/2}$), so neither the fixed-$\varepsilon$ collapse nor the small-$\varepsilon$ skewness mechanism applies at $\alpha = \beta = 1$. Instead, the Shannon violation requires dimension-dependent scaling $\varepsilon_m = O(1/\ln d)$ (with $|\psi_{2^m}(\varepsilon)\rangle$ first crossing the exact $m$-qubit fully product boundary at $m = 21$, where $\Delta \approx -7.03 \times 10^{-5}$ nats at $\varepsilon = \frac{1}{256}$), explaining why small-dimension random sampling ($d \le 8$) in \cite{ASMF15} did not detect any Shannon violation. Moreover, our Shannon refutation is completely compatible with Schwonnek \cite{Schwonnek18} (Proposition 1 of \texttt{arXiv:1801.04602}): Schwonnek proved additivity for \emph{linear} functionals $\min_\rho(a H_1(p) + b H_1(q))$, which characterize only the convex hull of the uncertainty diagram (whose lower-left boundary for $H_2^{\otimes m}$ is the straight Maassen-Uffink line $H_1(p) + H_1(q) = m\ln 2$), whereas Conjecture V.6 concerns the strictly non-convex product boundary itself.
 \end{remark}
 
 \section{Exact Concavity, Golden-Ratio Limit, and Rational Certificates at \texorpdfstring{$(\alpha,\beta) = (2, 2/3)$}{(alpha,beta) = (2, 2/3)}}
 \label{sec:explicit}
 
-To complement the asymptotic all-dimension refutations with exact, non-asymptotic finite-$\varepsilon$ counterexamples auditable by hand and in pure rational arithmetic, we analyze the canonical dual pair $(\alpha,\beta) = (2, \tfrac{2}{3})$ on $H_2^{\otimes m}$ in closed form.
+To complement the general theorems with exact, low-dimensional counterexamples auditable by hand and in pure rational arithmetic, we analyze the canonical dual pair $(\alpha,\beta) = (2, \tfrac{2}{3})$ on $H_2^{\otimes m}$ in closed form.
 
 \begin{theorem}[Exact qubit concavity, golden-ratio limit, and finite-$\varepsilon$ rational certificates]
 \label{thm:explicit_2_23}
@@ -456,14 +541,14 @@ and the first and second derivatives with respect to $h$ are given explicitly by
 \frac{df_{H_2}^{(2,2/3)}}{dh} &= -\frac{s^6 + 6s^3 + 1}{2s(s^2+1)(s^2+s+1)}, \nonumber \\
 \frac{d^2 f_{H_2}^{(2,2/3)}}{dh^2} &= -\frac{(s+1)^2(s^2-s+1)(s^6+6s^3+1)\, P_8(s)}{24 s^4(s^2+1)^2(s^2+s+1)^3} < 0,
 \end{align}
-where the palindromic octic $P_8(s) = s^8 + 2s^7 + 7s^6 - 6s^5 + 6s^4 - 6s^3 + 7s^2 + 2s + 1$ admits the strictly positive sum-of-squares decomposition
+where the palindromic octic $P_8(s) = s^8 + 2s^7 + 7s^6 - 6s^5 + 6s^4 - 6s^3 + 7s^2 + 2s + 1$ admits the strictly positive ordinary polynomial sum-of-squares decomposition
 \begin{equation}
 \label{eq:P8_sos}
-P_8(s) = s^8 + 2s^7 + 4s^6 + 3s^4(s - 1)^2 + 3s^2(s - 1)^2 + 4s^2 + 2s + 1 > 0 \qquad (\forall s > 0).
+P_8(s) = (s^4 + s^3)^2 + 3s^6 + 3s^4(s - 1)^2 + 3s^2(s - 1)^2 + 3s^2 + (s + 1)^2 > 0 \qquad (\forall s \in \R).
 \end{equation}
 Consequently, $f_{H_2}^{(2,2/3)}$ is strictly concave on $[0,\ln 2]$.
 
-\item[\textup{(b)}] \textbf{\textup{(Exact $m$-Qubit Product Lower Boundary)}} For every $m \ge 1$ and every $m$-qubit product state $\rho_1 \otimes \dots \otimes \rho_m$ (pure or mixed) with $h := H_2(p(\rho_1 \otimes \dots \otimes \rho_m)) \in [0, m\ln 2]$, let $k = \lfloor h/\ln 2 \rfloor \in \{0,\dots,m-1\}$ (taking $k = m-1$ if $h = m\ln 2$) and $r = h - k\ln 2 \in [0,\ln 2]$. Then
+\item[\textup{(b)}] \textbf{\textup{(Exact $m$-Qubit Fully Product Lower Boundary)}} For every $m \ge 1$ and every $m$-qubit fully product state $\rho_1 \otimes \dots \otimes \rho_m$ (pure or mixed) with $h := H_2(p(\rho_1 \otimes \dots \otimes \rho_m)) \in [0, m\ln 2]$, let $k = \lfloor h/\ln 2 \rfloor \in \{0,\dots,m-1\}$ (taking $k = m-1$ if $h = m\ln 2$) and $r = h - k\ln 2 \in [0,\ln 2]$. Then
 \begin{equation}
 \label{eq:exact_prod_m}
 H_{2/3}\bigl(q(\rho_1 \otimes \dots \otimes \rho_m)\bigr) \ge (m - 1 - k)\ln 2 + f_{H_2}^{(2,2/3)}(r),
@@ -477,7 +562,7 @@ H_{2/3}(q) < \ln 2 + f_{H_2}^{(2,2/3)}\Bigl(\ln\frac{676}{601}\Bigr)
 \;\Longleftrightarrow\;
 25^{2/3} + 3 \cdot 9^{2/3} < 2^{1/3}\Bigl((26 + 5\sqrt{6})^{2/3} + (26 - 5\sqrt{6})^{2/3}\Bigr),
 \end{equation}
-with exact gap $\Delta = -6.24466487\ldots \times 10^{-4}$ nats. Analogous integer-amplitude states $|\tilde\psi_{2^m}\rangle = (k, 1, \dots, 1)^T$ certify strict violations for $m \in \{2,3,4,5,6,8\}$ (Table~\ref{tab:certs}).
+with exact gap $\Delta = -6.24466487\ldots \times 10^{-4}$ nats. Analogous integer-amplitude states $|\tilde\psi_{2^m}\rangle = (k, 1, \dots, 1)^T$ certify strict violations against \eqref{eq:exact_prod_m} for $m \in \{2,3,4,5,6,8\}$ (Table~\ref{tab:certs}).
 
 \item[\textup{(d)}] \textbf{\textup{(Exact Golden-Ratio Asymptotic Gap)}} The universal asymptotic entanglement-versus-product gap on the first arch $[0,\ln 2]$ is
 \begin{equation}
@@ -500,15 +585,15 @@ Differentiating with respect to $s$ yields
 \]
 Dividing $df/ds$ by $dh/ds$ yields the first identity in \eqref{eq:derivs_2_23}. Differentiating once more in $s$ and dividing by $dh/ds$ yields the second identity in \eqref{eq:derivs_2_23}, and direct expansion confirms \eqref{eq:P8_sos}. Since every factor in the numerator and denominator of $d^2f/dh^2$ is strictly positive for $s > 1$, $f_{H_2}^{(2,2/3)}$ is strictly concave on $(0,\ln 2)$ and continuous on $[0,\ln 2]$.
 
-\emph{Part (b).} For any $m$-qubit product state $\rho_1 \otimes \dots \otimes \rho_m$ with $h_i = H_2(p(\rho_i)) \in [0,\ln 2]$ and $\sum_{i=1}^m h_i = h$, we have $H_{2/3}(q(\rho_1 \otimes \dots \otimes \rho_m)) \ge \sum_{i=1}^m f_{H_2}^{(2,2/3)}(h_i)$. Minimizing a sum of identical concave functions over the polytope $\{h_i \in [0,\ln 2] : \sum_{i=1}^m h_i = h\}$ is attained at an extreme point, which has at most one coordinate strictly inside $(0,\ln 2)$: namely $k$ coordinates equal to $\ln 2$ (contributing $f(\ln 2) = 0$), $m - 1 - k$ coordinates equal to $0$ (contributing $f(0) = \ln 2$), and one coordinate equal to $r = h - k\ln 2$. Monotonicity follows from $df/dh < 0$.
+\emph{Part (b).} For any $m$-qubit fully product state $\rho_1 \otimes \dots \otimes \rho_m$ with $h_i = H_2(p(\rho_i)) \in [0,\ln 2]$ and $\sum_{i=1}^m h_i = h$, we have $H_{2/3}(q(\rho_1 \otimes \dots \otimes \rho_m)) \ge \sum_{i=1}^m f_{H_2}^{(2,2/3)}(h_i)$. Minimizing a sum of identical concave functions over the polytope $\{h_i \in [0,\ln 2] : \sum_{i=1}^m h_i = h\}$ is attained at an extreme point, which has at most one coordinate strictly inside $(0,\ln 2)$: namely $k$ coordinates equal to $\ln 2$ (contributing $f(\ln 2) = 0$), $m - 1 - k$ coordinates equal to $0$ (contributing $f(0) = \ln 2$), and one coordinate equal to $r = h - k\ln 2$. Monotonicity follows from $df/dh < 0$.
 
-\emph{Part (c).} For $|\tilde\psi_4\rangle = (7,1,1,1)^T$ with norm squared $N = 7^2 + 3 = 52$, $(H_2 \otimes H_2)\tilde\psi_4 = (5,3,3,3)^T$, giving $p = (\frac{49}{52}, \frac{1}{52}, \frac{1}{52}, \frac{1}{52})$ and $q = (\frac{25}{52}, \frac{9}{52}, \frac{9}{52}, \frac{9}{52})$. Hence $e^{-H_2(p)} = (49^2 + 3)/52^2 = 2404/2704 = 601/676 > \frac{1}{2}$, so $H_2(p) = \ln\frac{676}{601} < \ln 2$, and $x = \sqrt{2(1 - 601/676)} = 5\sqrt{6}/26$. Multiplying both sides of $\exp(H_{2/3}(q)/3) < \exp((\ln 2 + f_{H_2}^{(2,2/3)}(H_2(p)))/3)$ by $52^{2/3}$ yields \eqref{eq:m2_ineq}. To certify \eqref{eq:m2_ineq} purely by integer arithmetic, note that $x \mapsto (26+5x)^{2/3} + (26-5x)^{2/3}$ is strictly decreasing on $(0, 26/5)$. Taking the 5-digit rational brackets $r_{\mathrm{hi}} = 24495/10000 > \sqrt{6}$, $a_1 = 85499/10000 > 25^{2/3}$, $a_2 = 43268/10000 > 9^{2/3}$, $c_2 = 12599/10000 < 2^{1/3}$, $u_+ = 113519/10000 < (26 + 5r_{\mathrm{hi}})^{2/3}$, and $u_- = 57401/10000 < (26 - 5r_{\mathrm{hi}})^{2/3}$ (each checked by exact integer squaring or cubing; see Appendix~\ref{app:verify}), we obtain
+\emph{Part (c).} For $|\tilde\psi_4\rangle = (7,1,1,1)^T$ with norm squared $N = 7^2 + 3 = 52$, $(H_2 \otimes H_2)\tilde\psi_4 = (5,3,3,3)^T$, giving $p = (\frac{49}{52}, \frac{1}{52}, \frac{1}{52}, \frac{1}{52})$ and $q = (\frac{25}{52}, \frac{9}{52}, \frac{9}{52}, \frac{9}{52})$. Hence $e^{-H_2(p)} = (49^2 + 3)/52^2 = 2404/2704 = 601/676 > \frac{1}{2}$, so $H_2(p) = \ln\frac{676}{601} < \ln 2$, and $x = \sqrt{2(1 - 601/676)} = 5\sqrt{6}/26$. Multiplying both sides of $\exp(H_{2/3}(q)/3) < \exp((\ln 2 + f_{H_2}^{(2,2/3)}(H_2(p)))/3)$ by $52^{2/3}$ yields \eqref{eq:m2_ineq}. To certify \eqref{eq:m2_ineq} purely by integer arithmetic, note that $u \mapsto (26+5u)^{2/3} + (26-5u)^{2/3}$ is strictly decreasing on $(0, 26/5)$. Taking the 5-digit rational brackets $r_{\mathrm{hi}} = 24495/10000 > \sqrt{6}$, $a_1 = 85499/10000 > 25^{2/3}$, $a_2 = 43268/10000 > 9^{2/3}$, $c_2 = 12599/10000 < 2^{1/3}$, $u_+ = 113519/10000 < (26 + 5r_{\mathrm{hi}})^{2/3}$, and $u_- = 57401/10000 < (26 - 5r_{\mathrm{hi}})^{2/3}$ (each checked by exact integer squaring or cubing; see Appendix~\ref{app:verify}), we obtain
 \begin{align*}
 25^{2/3} + 3 \cdot 9^{2/3}
 &< a_1 + 3a_2 = 21.5303 < 21.5342108 = c_2(u_+ + u_-) \\
 &< 2^{1/3}\Bigl((26+5\sqrt{6})^{2/3} + (26-5\sqrt{6})^{2/3}\Bigr).
 \end{align*}
-Since $f_{H_2}^{(2,2/3)}$ is strictly decreasing on $[0,\ln 2]$, this excludes $|\psi_4\rangle$ from the entire monotone-closed bipartite product diagram $\mathcal{D}_{2,2/3}^{\mathrm{prod}}(H_2 \otimes H_2)$.
+Since $f_{H_2}^{(2,2/3)}$ is strictly decreasing on $[0,\ln 2]$, this excludes $|\psi_4\rangle$ from the entire monotone-closed bipartite product diagram $\mathcal{D}_{2,2/3}^{\mathrm{bip}}(H_2 \otimes H_2)$.
 
 \emph{Part (d).} By strict concavity of $f_{H_2}^{(2,2/3)}$, the unique maximum of $f_{H_2}^{(2,2/3)}(h) + h - \ln 2$ on $(0,\ln 2)$ occurs where $df/dh = -1$. From \eqref{eq:derivs_2_23}, $df/dh = -1$ is equivalent to the palindromic sextic
 \[
@@ -525,13 +610,13 @@ and therefore $\Delta_\infty^{(2,2/3)} = \ln\frac{27}{20} + \ln\frac{5}{3} - \ln
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_diagram_collapse.png}
-\caption{(a) Lower boundary of the $(2,\frac{2}{3})$ uncertainty diagram for $H_2^{\otimes m}$ shifted by $-(m-1)\ln 2$: every $m$-qubit product state lies on or above the strictly concave single-qubit arch $f_{H_2}^{(2,2/3)}(h)$ (Theorem~\ref{thm:explicit_2_23}), while the entangled family $|\psi_{2^m}(\varepsilon)\rangle$ strictly breaks below the arch for all $m \ge 2$ and collapses onto the Maassen-Uffink line $\ln 2 - h$ with exact limit gap $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$ at $h_* = \ln\frac{5}{3}$. (b) Close-up of the direct $2 \times 2$ violation on $H_2 \otimes H_2$, highlighting the exact rational certificate $|\tilde\psi_4\rangle = (7,1,1,1)^T$.}
+\caption{(a) Lower boundary of the $(2,\frac{2}{3})$ uncertainty diagram for $H_2^{\otimes m}$ shifted by $-(m-1)\ln 2$: every $m$-qubit fully product state lies on or above the strictly concave single-qubit arch $f_{H_2}^{(2,2/3)}(h)$ (Theorem~\ref{thm:explicit_2_23}), while the entangled family $|\psi_{2^m}(\varepsilon)\rangle$ strictly breaks below the arch for all $m \ge 2$ and collapses onto the Maassen-Uffink line $\ln 2 - h$ with exact limit gap $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$ at $h_* = \ln\frac{5}{3}$. (b) Close-up of the direct $2 \times 2$ violation on $H_2 \otimes H_2$, highlighting the exact rational certificate $|\tilde\psi_4\rangle = (7,1,1,1)^T$.}
 \label{fig:collapse}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Explicit integer-amplitude entangled counterexamples $|\tilde\psi_{2^m}\rangle = (k,1,\dots,1)^T$ ($N = k^2 + 2^m - 1$, $\varepsilon = (2^m - 1)/N$) on $H_2^{\otimes m}$ at $(\alpha,\beta) = (2,\tfrac{2}{3})$. For every row, the strict inequality $H_{2/3}(q_{\mathrm{ent}}) < H_{2/3}^{\mathrm{prod}}(H_2(p))$ is certified purely in exact rational arithmetic by \texttt{verify/verify\_zero\_float.py}; the decimal values (in nats) are computed to 50-digit precision by \texttt{verify/hp\_check.py}.}
+\caption{Explicit integer-amplitude entangled counterexamples $|\tilde\psi_{2^m}\rangle = (k,1,\dots,1)^T$ ($N = k^2 + 2^m - 1$, $\varepsilon = (2^m - 1)/N$) on $H_2^{\otimes m}$ at $(\alpha,\beta) = (2,\tfrac{2}{3})$. For every row, the strict inequality $H_{2/3}(q_{\mathrm{ent}}) < H_{2/3}^{\mathrm{prod}}(H_2(p))$ against the exact fully product boundary \eqref{eq:exact_prod_m} is certified purely in exact rational arithmetic by \texttt{verify/verify\_zero\_float.py}; the decimal values (in nats) are computed at 50-digit working precision by \texttt{verify/hp\_check.py}.}
 \label{tab:certs}
 \begin{tabular}{@{}rrrrcccc@{}}
 \toprule
@@ -550,24 +635,26 @@ $8$ & $256$ & $34$ & $1411$ & $0.3984750032$ & $5.2205480686$ & $5.2543913079$ &
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_phase_transition.png}
-\caption{(a) Exact critical-line dichotomy at $(\alpha,\beta)=(\frac{3}{2},\frac{3}{4})$ (Theorem~\ref{thm:collapse}(b)): $g(d) = (d+2)/\sqrt{d-1}$ crosses the qubit product ceiling $g(2)=4$ at $d=10$, yielding refutation on $H_2^{\otimes m}$ for all $m \ge 4$ ($d \ge 16$). (b) Exponential decay of the entangled Maassen-Uffink excess $H_\alpha(p) + H_\beta(q) - m\ln 2$ below the uniform $m$-independent product floor band across representative dual pairs $\alpha \in \{1.10, 1.25, 1.50, 2.00, 3.00\}$.}
+\caption{(a) Exact small-$\varepsilon$ symmetric-family dichotomy at $(\alpha,\beta)=(\frac{3}{2},\frac{3}{4})$ (Theorem~\ref{thm:collapse}(b)): $g(d) = (d+2)/\sqrt{d-1}$ crosses the qubit ceiling $g(2)=4$ at $d=10$, yielding refutation on $H_2^{\otimes m}$ for all $m \ge 4$ ($d \ge 16$). (b) Decay of the entangled Maassen-Uffink excess $H_\alpha(p) + H_\beta(q) - m\ln 2$ below the peak single-qubit excess band $\Delta_\infty^{(\alpha,\beta)}$ across representative dual pairs $\alpha \in \{1.00, 1.10, 1.25, 1.50, 2.00, 3.00\}$ (using dimension-dependent $\varepsilon_m = h_*/\ln(2^m-1)$ at Shannon $\alpha=1.00$ and fixed $\varepsilon_*$ for $\alpha > 1$).}
 \label{fig:phase}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Asymptotic Maassen-Uffink collapse across dual R\'enyi pairs $(\alpha,\beta)$ with $\alpha^{-1}+\beta^{-1}=2$ (Theorem~\ref{thm:collapse}(a)), computed to 50-digit precision by \texttt{verify/hp\_check.py}. Here $\delta'(0^+) = (2\alpha-1)^{-1}$, $h_*$ maximizes $\delta_{\alpha,\beta}(h) = f_{H_2}^{(\alpha,\beta)}(h) + h - \ln 2$ on $(0,\ln 2)$ with peak $\Delta_\infty^{(\alpha,\beta)}$, $\mathrm{MU}_{\mathrm{exc}}(m=50)$ is $H_\alpha(p) + H_\beta(q) - 50\ln 2$ for $|\psi_{2^{50}}(\varepsilon_*)\rangle$, and $\mathrm{Floor}(h_*)$ is the 40-point grid evaluation of $c_{\alpha,\beta}(h_*) H_\alpha(p)$ for $|\psi_{2^{50}}(\varepsilon_*)\rangle$ (exact equality $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$ at $\alpha=2$).}
+\caption{Asymptotic Maassen-Uffink collapse across finite dual pairs $(\alpha,\beta)$ with $\alpha^{-1}+\beta^{-1}=2$ including Shannon $(1,1)$ (Theorem~\ref{thm:collapse}), computed at 50-digit working precision via bisection on the exact stationary equation $t^{2\alpha-1}=(1-t)/(1+t)$ by \texttt{verify/hp\_check.py}. Here $\delta'(0^+) = (2\alpha-1)^{-1}$, $h_*$ maximizes $\delta_{\alpha,\beta}(h) = f_{H_2}^{(\alpha,\beta)}(h) + h - \ln 2$ on $(0,\ln 2)$ with peak $\Delta_\infty^{(\alpha,\beta)}$ (exact $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$ at $\alpha=2$ and $\Delta_\infty^{(1,1)} = 2b(\frac{2+\sqrt{2}}{4}) - \ln 2$ at $\alpha=1$), and $\mathrm{MU}_{\mathrm{exc}}$ is $H_\alpha(p)+H_\beta(q)-m\ln 2$ for $|\psi_{2^m}(\varepsilon)\rangle$ at $m=64$, $\varepsilon=\frac{1}{128}$ ($\alpha=1$) or $m=50$, $\varepsilon=\varepsilon_*$ ($\alpha>1$). In the last column, entries marked $\dagger$ ($\alpha \in \{1,\frac{3}{2},2\}$) are the exact concave-boundary product excess bounds $(\Delta_\infty^{(\alpha,\beta)}/h_*)H_\alpha(p)$ justified by Theorems~\ref{thm:collapse}(b),(c) and~\ref{thm:explicit_2_23}(a); unmarked entries are 200-point numerical grid estimates of $c_{\alpha,\beta}(h_*)H_\alpha(p)$ (not standalone continuous-infimum proofs).}
 \label{tab:collapse}
-\begin{tabular}{@{}ccccccc@{}}
+\small
+\begin{tabular}{@{}cccccccc@{}}
 \toprule
-$\alpha$ & $\beta$ & $\delta'(0^+)$ & $h_*$ (nats) & $\Delta_\infty^{(\alpha,\beta)}$ (nats) & $\mathrm{MU}_{\mathrm{exc}}(m=50)$ & $\mathrm{Floor}(h_*)$ \\
+$\alpha$ & $\beta$ & $\delta'(0^+)$ & $h_*$ (nats) & $\Delta_\infty^{(\alpha,\beta)}$ (nats) & $m$ & $\mathrm{MU}_{\mathrm{exc}}$ & Product excess floor \\
 \midrule
-$11/10$ & $11/12$ & $5/6$ & $0.43386005$ & $0.1391751967$ & $2.59696 \times 10^{-2}$ & $0.13625193$ \\
-$5/4$   & $5/6$   & $2/3$ & $0.45417517$ & $0.1365727450$ & $2.58110 \times 10^{-3}$ & $0.13656178$ \\
-$7/5$   & $7/9$   & $5/9$ & $0.47000741$ & $0.1330719660$ & $4.49702 \times 10^{-4}$ & $0.13307192$ \\
-$3/2$   & $3/4$   & $1/2$ & $0.47884713$ & $0.1305307305$ & $1.85199 \times 10^{-4}$ & $0.13053073$ \\
-$2$     & $2/3$   & $1/3$ & $0.51082562$ & $0.1177830357$ & $1.25989 \times 10^{-5}$ & $0.11778304$ \\
-$3$     & $3/5$   & $1/5$ & $0.54675321$ & $0.0973029864$ & $1.39714 \times 10^{-6}$ & $0.09730299$ \\
+$1$     & $1$     & $1$   & $0.41649553$ & $0.1398438808$ & $64$ & $9.13768 \times 10^{-2}$ & $0.13170715^\dagger$ \\
+$11/10$ & $11/12$ & $5/6$ & $0.43386005$ & $0.1391751967$ & $50$ & $2.59696 \times 10^{-2}$ & $0.13625193$ \\
+$5/4$   & $5/6$   & $2/3$ & $0.45417517$ & $0.1365727450$ & $50$ & $2.58110 \times 10^{-3}$ & $0.13656178$ \\
+$7/5$   & $7/9$   & $5/9$ & $0.47000741$ & $0.1330719660$ & $50$ & $4.49702 \times 10^{-4}$ & $0.13307192$ \\
+$3/2$   & $3/4$   & $1/2$ & $0.47884713$ & $0.1305307305$ & $50$ & $1.85199 \times 10^{-4}$ & $0.13053073^\dagger$ \\
+$2$     & $2/3$   & $1/3$ & $0.51082562$ & $0.1177830357$ & $50$ & $1.25989 \times 10^{-5}$ & $0.11778304^\dagger$ \\
+$3$     & $3/5$   & $1/5$ & $0.54675321$ & $0.0973029864$ & $50$ & $1.39714 \times 10^{-6}$ & $0.09730299$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -575,55 +662,59 @@ $3$     & $3/5$   & $1/5$ & $0.54675321$ & $0.0973029864$ & $1.39714 \times 10^{
 \section{Discussion and Concluding Remarks}
 \label{sec:conclusion}
 
-Our results draw a sharp structural boundary across the dual R\'enyi family $\alpha^{-1} + \beta^{-1} = 2$:
+Our results settle Conjecture V.6 of Abdelkhalek et al.\ \cite{ASMF15} completely across the entire finite Maassen-Uffink dual family $\alpha^{-1} + \beta^{-1} = 2$:
 \begin{itemize}
-\item For every non-Shannon dual pair $(\alpha,\beta) \neq (1,1)$, Conjecture 1 of Abdelkhalek et al.\ \cite{ASMF15} is unconditionally false: entangled states strictly penetrate below the entire product-state uncertainty diagram, in every composite dimension $d = d_1 d_2 \ge 4$ whenever $\max(\alpha,\beta) > \tfrac{3}{2}$ (Theorem~\ref{thm:all_dim_refutation}), on $H_2^{\otimes m}$ for every $m \ge 4$ at the exact critical exponent $\max(\alpha,\beta) = \tfrac{3}{2}$ (Theorem~\ref{thm:collapse}(b)), and on $H_2^{\otimes m}$ for all sufficiently large $m$ (hence for at least one bipartition $H_2 \otimes H_2^{\otimes(k-1)}$) for every $\alpha \in (\tfrac{1}{2},1)\cup(1,\tfrac{3}{2})$ (Theorem~\ref{thm:collapse}(a)), collapsing the lower boundary onto the straight Maassen-Uffink line.
-\item At $(\alpha,\beta) = (2,\tfrac{2}{3})$, the exact qubit lower boundary $f_{H_2}^{(2,2/3)}$ is strictly concave, yielding exact closed-form product boundaries for all $m \ge 2$, the universal golden-ratio gap limit $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$, and compact integer-amplitude counterexamples starting at $|\tilde\psi_4\rangle = (7,1,1,1)^T$ on $H_2 \otimes H_2$.
-\item Because the symmetric family $|\psi_d(\varepsilon)\rangle$ yields identical distributions under both $U_d^F$ and $U_{d_1}^F \otimes U_{d_2}^F$ (Lemma~\ref{lem:two_val}), these counterexamples do not separate Conjecture 2 of \cite{ASMF15} (Fourier decomposition); both Conjecture 2 and the exact status of Conjecture 1 at the isolated Shannon point $(\alpha,\beta) = (1,1)$ remain open structural questions.
+\item For \emph{every} finite dual pair $(\alpha,\beta) \in (\tfrac{1}{2},\infty)^2$, including the Shannon point $(\alpha,\beta) = (1,1)$, Conjecture V.6 is unconditionally false: entangled states strictly penetrate below the entire product-state uncertainty diagram. Specifically, bipartite Conjecture V.6 fails in every composite dimension $d = d_1 d_2 \ge 4$ for every product of complex Hadamard matrices $U_1 \otimes U_2$ whenever $\max(\alpha,\beta) > \tfrac{3}{2}$ (Theorem~\ref{thm:all_dim_refutation}); at the critical exponent $\max(\alpha,\beta) = \tfrac{3}{2}$ it fails on $H_2^{\otimes m}$ for every $m \ge 4$ (hence for at least one bipartition $H_2 \otimes H_2^{\otimes(k-1)}$ with $2 \le k \le 4$, Theorem~\ref{thm:collapse}(b)); and for every remaining dual pair $\alpha \in [\tfrac{3}{4},\tfrac{3}{2}]$ including Shannon $(1,1)$, $|\psi_{2^m}(\varepsilon_m)\rangle$ collapses the uncertainty boundary onto the Maassen-Uffink line on $H_2^{\otimes m}$, refuting the $m$-qubit fully product reduction for all sufficiently large $m$ and hence bipartite Conjecture V.6 for at least one bipartition $H_2 \otimes H_2^{\otimes(k-1)}$ ($2 \le k \le m_0(\alpha,h_0)$; at Shannon $(1,1)$, explicitly $2 \le k \le 64$, Theorem~\ref{thm:collapse}(a),(c)).
+\item At $(\alpha,\beta) = (2,\tfrac{2}{3})$, $(\tfrac{3}{2},\tfrac{3}{4})$, and $(1,1)$, strict concavity of the single-qubit lower boundary $f_{H_2}^{(\alpha,\beta)}$ yields exact closed-form $m$-qubit fully product boundaries for all $m \ge 2$, together with exact finite-$\varepsilon$ certificates: starting at $m = 2$ with $|\tilde\psi_4\rangle = (7,1,1,1)^T$ at $(2,\tfrac{2}{3})$ (with golden-ratio asymptotic limit $\Delta_\infty^{(2,2/3)} = \ln\frac{9}{8}$), at $m = 4$ for $(\tfrac{3}{2},\tfrac{3}{4})$, and at $m = 64$, $\varepsilon = \tfrac{1}{128}$ via the Pythagorean triple $(20,21,29)$ at Shannon $(1,1)$.
+\item Because the symmetric family $|\psi_d(\varepsilon)\rangle$ yields identical distributions under both $U_d^F$ and $U_{d_1}^F \otimes U_{d_2}^F$ (Lemma~\ref{lem:two_val}), these counterexamples do not separate Conjecture V.7 of \cite{ASMF15} (Fourier decomposition); determining whether Conjecture V.7 holds, as well as identifying the minimal failing bipartite dimension at Shannon entropy $(1,1)$ (which our induction bounds above by $2 \le k \le 21$), remain interesting open problems.
 \end{itemize}
 
 \appendix
 \section{Verification Architecture and Reproducibility Artifacts}
 \label{app:verify}
 
-All computational and formal verification artifacts are publicly archived in the companion MIT-licensed repository
+All computational and formal verification artifacts are publicly archived in the companion MIT-licensed repository (with continuous integration running all Python and Lean checks automatically on every push):
 \begin{center}
 \url{https://github.com/lluiseriksson/eur-product-conjecture-refutation}
 \end{center}
-To ensure exact transparency regarding verification scope, the four independent verification layers cover distinct mathematical components as follows:
+To maintain exact precision regarding verification scope, the four independent layers cover distinct components as follows:
 
 \begin{enumerate}
-\item \textbf{Exact zero-float rational verifier (\texttt{verify/verify\_zero\_float.py}):} Pure Python standard library (\texttt{fractions.Fraction}, \texttt{ast}, \texttt{hashlib}) audited to zero floating-point literals, zero \texttt{float()} calls, and zero floating-point imports (\texttt{AST\_AUDIT=(0, 0, 0)}). It verifies: (i) the skewness SOS polynomial identity \eqref{eq:sos_skew} for $d \in \{2,\dots,15\}$ and strict composite growth \eqref{eq:kappa_growth} for all $2 \le d_1,d_2 \le 25$; (ii) the exact polynomial derivatives \eqref{eq:derivs_2_23} and SOS decomposition \eqref{eq:P8_sos} of $P_8(s)$; (iii) the palindromic sextic factorization, reduced cubic $(w-3)(w-1)(w+2)$, and exact rational identities $e^{-h_*}=3/5$, $e^{f(h_*)}=27/20$, $e^{\Delta_\infty}=9/8$; (iv) the critical-line identity $(d+2)^2 - 16(d-1) = (d-2)(d-10)$ for $2 \le d \le 64$; (v) pure-rational integer-power bracket proofs of the strict inequality $H_{2/3}(q_{\mathrm{ent}}) < H_{2/3}^{\mathrm{prod}}(H_2(p))$ for all six Table~\ref{tab:certs} rows ($m \in \{2,3,4,5,6,8\}$, $k \in \{7,9,11,14,19,34\}$), plus the compact 5-digit human-readable rational brackets for $m=2$ in Theorem~\ref{thm:explicit_2_23}(c); and (vi) the exact rational inequalities establishing $C_{d,\beta} = 75\beta(d-1)$ in Theorem~\ref{thm:skewness}(b). This script performs no floating-point or decimal logarithm evaluations.
+\item \textbf{Exact zero-float rational verifier:} Implemented in \texttt{verify/verify\_zero\_float.py} using only Python standard library modules (\texttt{fractions.Fraction}, \texttt{ast}, \texttt{hashlib}, \texttt{pathlib}) audited to zero floating-point literals, zero \texttt{float()} calls, and zero floating-point imports (\texttt{AST\_AUDIT=(0, 0, 0)}, script SHA-256 prefix \texttt{a17439faaf475409}). It verifies eight exact algebraic/integer checks: (i) the weighted skewness SOS polynomial identity \eqref{eq:sos_skew} for $d \in \{2,\dots,15\}$ and strict composite growth \eqref{eq:kappa_growth} for all $2 \le d_1,d_2 \le 25$; (ii) the exact rational polynomial derivative numerators/denominators for \eqref{eq:derivs_2_23}, the Wronskian identity $A'B - AB' = 2(s^2-1)P_8(s)$, and the ordinary polynomial SOS decomposition \eqref{eq:P8_sos} of $P_8(s)$; (iii) the palindromic sextic factorization, reduced cubic $(w-3)(w-1)(w+2)$, and exact rational identities $e^{-h_*}=3/5$, $e^{f(h_*)}=27/20$, $e^{\Delta_\infty}=9/8$; (iv) the critical-line identity $(d+2)^2 - 16(d-1) = (d-2)(d-10)$ for $2 \le d \le 64$; (v) pure-rational integer-power bracket proofs of the strict inequality $H_{2/3}(q_{\mathrm{ent}}) < H_{2/3}^{\mathrm{prod}}(H_2(p))$ for all six Table~\ref{tab:certs} rows ($m \in \{2,3,4,5,6,8\}$, $k \in \{7,9,11,14,19,34\}$), plus the compact 5-digit rational brackets for $m=2$ in Theorem~\ref{thm:explicit_2_23}(c); (vi) the exact rational remainder arithmetic establishing $C_{d,\beta} = 75\beta(d-1)$ and the upper-bound constant $4\beta d$ in Theorem~\ref{thm:skewness}(b); (vii) the exact rational derivative quotients and positivity identity $D'N - DN' = P_{10}(u)$ for strict concavity of $f_{H_2}^{(3/2,3/4)}$ in Theorem~\ref{thm:collapse}(b); and (viii) the Pythagorean triple $(20,21,29)$, ordering $\frac{4}{29} < \frac{9}{58} < \frac{1}{2}$, and exact integer-power inequality \eqref{eq:shannon_int_cert} ($2^{28864} \cdot 5^{6400} < 29^{3712} \cdot 127^{3683}$, $48$-bit margin) certifying the finite Shannon counterexample at $m = 64$, $\varepsilon = \frac{1}{128}$. This script performs no floating-point evaluations and no symbolic calculus on transcendental logarithms (those differentiations are proved analytically in the text).
 
-\item \textbf{50-digit high-precision verifier (\texttt{verify/hp\_check.py}):} Uses \texttt{mpmath} at 50 decimal digits of working precision to compute and cross-check every decimal transcendental entry in Table~\ref{tab:certs} and Table~\ref{tab:collapse}, the golden-ratio limit constants ($h_* = 0.5108256238\ldots$, $f_* = 0.3001045925\ldots$, $\Delta_\infty^{(2,2/3)} = 0.1177830357\ldots$ nats $= 0.1699250014\ldots$ bits), explicit critical-line $(\frac{3}{2},\frac{3}{4})$ violations for $(m,k) \in \{(4,60),(5,39),(6,39),(8,58)\}$ (gaps $-1.1197 \times 10^{-5}$, $-3.3300 \times 10^{-4}$, $-1.6815 \times 10^{-3}$, $-9.4676 \times 10^{-3}$ nats respectively), and non-power-of-two bipartite skewness gaps for $(d_1,d_2) \in \{(2,3),(3,3),(2,5),(3,4),(4,5)\}$.
+\item \textbf{50-digit high-precision verifier (\texttt{verify/hp\_check.py}):} Uses \texttt{mpmath} at 50 decimal digits of working precision to compute and export \texttt{verify/hp\_results.json} covering every decimal transcendental entry in Table~\ref{tab:certs} and Table~\ref{tab:collapse} (using 185-step bisection on the exact stationary equation $t^{2\alpha-1} = (1-t)/(1+t)$ for Table~\ref{tab:collapse}), the exact golden-ratio constants ($h_* = 0.5108256238\ldots$, $f_* = 0.3001045925\ldots$, $\Delta_\infty^{(2,2/3)} = 0.1177830357\ldots$ nats $= 0.1699250014\ldots$ bits), rigorous finite critical-line $(\frac{3}{2},\frac{3}{4})$ violations against \eqref{eq:exact_prod_crit} for $(m,k) \in \{(4,60),(5,39),(6,39),(8,58)\}$ (gaps $-1.1197 \times 10^{-5}$, $-3.3300 \times 10^{-4}$, $-1.6815 \times 10^{-3}$, $-9.4676 \times 10^{-3}$ nats respectively), rigorous finite Shannon $(1,1)$ violations against \eqref{eq:exact_prod_shannon} for $(m,\varepsilon) \in \{(21,\frac{1}{256}),(24,\frac{1}{256}),(32,\frac{3}{512}),(48,\frac{3}{512}),(64,\frac{1}{128})\}$ (gaps $-7.0328\times 10^{-5}$, $-3.7872\times 10^{-3}$, $-1.6383\times 10^{-2}$, $-3.8762\times 10^{-2}$, $-4.7910\times 10^{-2}$ nats respectively), and rigorous finite-$\varepsilon$ non-power-of-two bipartite violations at $\varepsilon = 10^{-8} < (25(d-1))^{-1}$ for $(d_1,d_2) \in \{(2,3),(3,3),(2,5),(3,4),(4,5)\}$ comparing exact $H_{2/3}(q(\psi_d(\varepsilon)))$ directly against the full Theorem~\ref{thm:skewness}(b) and Lemma~\ref{lem:h_to_eps}(a) bipartite product lower bound including its $75\beta(d-1)\varepsilon^2$ remainder.
 
-\item \textbf{Adversarial test suite (\texttt{tests/test\_all.py}):} Runs under \texttt{pytest -v -W error}, executing both verification scripts above, checking Theorem~\ref{thm:skewness}(b) on $4000$ random mixed density matrices across $d \in \{2,3,4,5\}$ and $\beta \in \{0.55, \frac{2}{3}, 0.75, 0.9\}$, checking $5000$ random pure and mixed product states on $H_2 \otimes H_2$ against \eqref{eq:exact_prod_m}, testing direct bipartite non-power-of-two Fourier products $U_2^F \otimes U_3^F$ and $U_3^F \otimes U_3^F$, and executing negative controls confirming zero symmetric violation at Shannon $(\alpha,\beta)=(1,1)$ and at $(\frac{3}{2},\frac{3}{4})$ for $m \in \{2,3\}$.
+\item \textbf{Adversarial and parity test suite (\texttt{tests/test\_all.py}):} Runs under \texttt{pytest -v -W error}, executing both verification scripts above, checking Theorem~\ref{thm:skewness}(b) on $4000$ random mixed density matrices across $d \in \{2,3,4,5\}$ and $\beta \in \{0.55, \frac{2}{3}, 0.75, 0.9\}$, checking $2500$ random \emph{pure} product states (uniform on the Bloch sphere, $r=1$) and $2500$ random \emph{mixed} product states (in the Bloch ball interior, $r=U^{1/3}$) on $H_2 \otimes H_2$ against \eqref{eq:exact_prod_m}, verifying unitary normalization, exact outcome distributions, and rigorous $\varepsilon = 10^{-8}$ Theorem~\ref{thm:skewness}(b) finite violations for non-power-of-two Fourier products $U_2^F \otimes U_3^F$ and $U_3^F \otimes U_3^F$, confirming the finite Shannon $(1,1)$ violations at $m \in \{24, 64\}$ alongside qualified small-$m$ controls at $(\frac{3}{2},\frac{3}{4})$ ($m \in \{2,3\}$) and $(1,1)$ ($m \in \{2,3,4,6\}$ on the tested finite grid), and automatically checking digit-for-digit parity of every printed cell in Tables~\ref{tab:certs} and~\ref{tab:collapse} of \texttt{paper/main.tex} against \texttt{verify/hp\_results.json}.
 
-\item \textbf{Pure-Init Lean 4.36.0 formalization (\texttt{lean/EurProductRefutation/Basic.lean} and \texttt{Audit.lean}):} Compiles with \texttt{-DwarningAsError=true}, zero external dependencies (pure \texttt{Init}, no Mathlib), zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. It mechanizes 13 exact integer theorems (Table~\ref{tab:lean}), each depending only on a subset of the standard Lean axioms $\{\texttt{propext}, \texttt{Quot.sound}\}$ (with zero \texttt{Classical.choice}).
+\item \textbf{Pure-Init Lean 4.36.0 formalization (\texttt{lean/EurProductRefutation/Basic.lean} and \texttt{Audit.lean}):} Compiles with \texttt{-DwarningAsError=true}, zero external dependencies (pure \texttt{Init}, no Mathlib), zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. It mechanizes 17 exact integer algebraic theorems (Table~\ref{tab:lean}), each depending only on a subset of the standard Lean axioms $\{\texttt{propext}, \texttt{Quot.sound}\}$ (with zero \texttt{Classical.choice}). This formalization covers only the discrete integer algebraic identities and rational bracket checks listed in Table~\ref{tab:lean}; it does not mechanize real-valued logarithms, Schur-complement matrix analysis, Taylor remainder bounds, continuous equality characterizations, or asymptotic limits, all of which are proved analytically in Sections~\ref{sec:skewness} to~\ref{sec:explicit}.
 \end{enumerate}
 
 \begin{table}[ht]
 \centering
-\caption{Exact integer theorems mechanized in \texttt{lean/EurProductRefutation/Basic.lean} (Lean 4.36.0, pure \texttt{Init}, \texttt{-DwarningAsError=true}).}
+\caption{Exact integer algebraic theorems mechanized in \texttt{Basic.lean} (Lean 4.36.0, pure \texttt{Init}, \texttt{-DwarningAsError=true}).}
 \label{tab:lean}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
 Lean theorem & Role in manuscript & Axiom footprint \\
 \midrule
-\texttt{skewness\_sos\_identity} & SOS identity \eqref{eq:sos_skew} (all $d$, all lists) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{skewness\_sos\_identity} & Weighted SOS \eqref{eq:sos_skew} (all $d$, all lists) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{cauchy\_schwarz\_list} & Universal list Cauchy-Schwarz over $\Z$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{zero\_mean\_entry\_bound} & Entry bound $z_k \le d-1$ (all $d \ge 2$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{skewness\_bound\_int} & Theorem~\ref{thm:skewness}(a) over $\Z$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{skewness\_strict\_growth} & Identity \eqref{eq:kappa_growth}: $\kappa(d_1 d_2) > \kappa(d_1)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{octic\_sos\_identity} & SOS identity \eqref{eq:P8_sos} for $P_8(s)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{octic\_sos\_identity} & Positive form of $P_8(s)$ over $\Z$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{octic\_positivity\_pos} & Strict positivity $P_8(s) > 0$ ($\forall s > 0$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{octic\_ordinary\_sos\_identity} & Ordinary SOS \eqref{eq:P8_sos} for $P_8(s)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{golden\_limit\_cubic} & Factorization $(w-3)(w-1)(w+2)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{critical\_line\_identity} & $(d+2)^2 - 16(d-1) = (d-2)(d-10)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{critical\_line\_refutation\_ge11} & Theorem~\ref{thm:collapse}(b) threshold $d \ge 11$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{critical\_line\_m2\_m3\_no\_violation} & Negative control $d \in \{4, 8\}$ & $\emptyset$ (\texttt{decide}) \\
+\texttt{critical\_line\_p10\_identity} & Theorem~\ref{thm:collapse}(b) $P_{10}$ decomposition & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{critical\_line\_p10\_pos\_unit} & Strict positivity $P_{10}(a/b) > 0$ ($0<a<b$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \texttt{m2\_counterexample\_rational\_cert} & 5-digit $m=2$ cert \eqref{eq:m2_ineq} & $\emptyset$ (\texttt{decide}) \\
 \texttt{explicit\_remainder\_constant\_bound} & Theorem~\ref{thm:skewness}(b) bound $C_{d,\beta}$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{shannon\_pythagorean\_triple} & Triple $(20,21,29)$ \& $\frac{4}{29}<\frac{9}{58}<\frac{1}{2}$ & $\emptyset$ (\texttt{decide}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -634,7 +725,7 @@ Lean theorem & Role in manuscript & Axiom footprint \\
 \bibitem{ASMF15}
 K.\ Abdelkhalek, R.\ Schwonnek, H.\ Maassen, F.\ Furrer, J.\ Duhme, P.\ Raynal, B.-G.\ Englert, and R.\ F.\ Werner,
 \emph{Optimality of entropic uncertainty relations},
-Int.\ J.\ Quantum Inf.\ \textbf{13}, 1550045 (2015), arXiv:1509.00398.
+Int.\ J.\ Quantum Inf.\ \textbf{13}, 1550045 (2015), DOI:10.1142/S0219749915500458, arXiv:1509.00398.
 
 \bibitem{Deutsch83}
 D.\ Deutsch,
@@ -642,14 +733,14 @@ D.\ Deutsch,
 Phys.\ Rev.\ Lett.\ \textbf{50}, 631 (1983).
 
 \bibitem{Englert08}
-B.-G.\ Englert, D.\ Kaszlikowski, L.\ C.\ Kwek, and W.\ H.\ Cheong,
+B.-G.\ Englert, D.\ Kaszlikowski, L.\ C.\ Kwek, and W.\ H.\ Chee,
 \emph{Wave-particle duality in multi-path interferometers: General concepts and three-path interferometers},
-Int.\ J.\ Quantum Inf.\ \textbf{6}, 129 (2008).
+Int.\ J.\ Quantum Inf.\ \textbf{6}, 129 (2008), arXiv:0710.0179.
 
 \bibitem{GMR03}
 G.\ C.\ Ghirardi, L.\ Marinatto, and R.\ Romano,
 \emph{An optimal entropic uncertainty relation in a two-dimensional Hilbert space},
-Phys.\ Lett.\ A \textbf{317}, 32 (2003).
+Phys.\ Lett.\ A \textbf{317}, 32 (2003), arXiv:quant-ph/0310120.
 
 \bibitem{MU88}
 H.\ Maassen and J.\ B.\ M.\ Uffink,
@@ -664,7 +755,12 @@ Phys.\ Lett.\ A \textbf{244}, 189 (1998).
 \bibitem{Schwonnek18}
 R.\ Schwonnek,
 \emph{Additivity of entropic uncertainty relations},
-Quantum \textbf{2}, 59 (2018), arXiv:1705.10679.
+Quantum \textbf{2}, 59 (2018), arXiv:1801.04602.
+
+\bibitem{Wilkins44}
+J.\ E.\ Wilkins, Jr.,
+\emph{A note on skewness and kurtosis},
+Ann.\ Math.\ Statist.\ \textbf{15}, 333 (1944).
 
 \end{thebibliography}
 }

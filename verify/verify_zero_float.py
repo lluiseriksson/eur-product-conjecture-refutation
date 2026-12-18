@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
 """
-Exact zero-float algebraic and rational-bracket certificate verifier for:
-  "Complete Refutation of the Abdelkhalek-Schwonnek-Maassen-Werner Product-State
-   Conjecture for Non-Shannon Dual Renyi Entropic Uncertainty Diagrams"
-Author: Lluis Eriksson
+Layer 1: Zero-Float Exact Rational & Algebraic Verifier
+========================================================
+Refutation of Conjecture V.6 (conj:productNaff) of Abdelkhalek et al.
+(Int. J. Quantum Inf. 13, 1550045, 2015; arXiv:1509.00398).
 
-Pure Python standard library (fractions, ast, hashlib, pathlib, sys).
-Zero floating-point literals, zero float() calls, zero floating-point imports.
+ZERO floating-point literals, ZERO float() calls, ZERO math/numpy/mpmath imports.
+Uses only Python standard library: ast, fractions.Fraction, hashlib, pathlib.
 """
 
 import ast
 import hashlib
 from fractions import Fraction
 from pathlib import Path
-import sys
 
 
-def ast_audit_self() -> tuple[int, int, int]:
-    """Return (float_literals, float_calls, forbidden_imports) for this file."""
-    src = Path(__file__).read_text(encoding="utf-8")
+def ast_audit(path: Path) -> tuple[int, int, int]:
+    """Verify zero float literals, zero float() calls, zero floating-point imports."""
+    src = path.read_text(encoding="utf-8")
     tree = ast.parse(src)
     float_lits = 0
     float_calls = 0
@@ -40,57 +39,27 @@ def ast_audit_self() -> tuple[int, int, int]:
     return (float_lits, float_calls, bad_imports)
 
 
-def int_nth_root_floor(n: int, k: int) -> int:
-    """Exact integer floor of n^(1/k) for n >= 0, k >= 1 via binary search."""
-    assert n >= 0 and k >= 1
-    if n <= 1:
-        return n
-    lo, hi = 1, 1
-    while hi ** k <= n:
-        hi <<= 1
-    while lo + 1 < hi:
-        mid = (lo + hi) >> 1
-        if mid ** k <= n:
-            lo = mid
-        else:
-            hi = mid
-    assert lo ** k <= n < (lo + 1) ** k
-    return lo
-
-
-def rat_root_bounds(x: Fraction, k: int, scale: int = 10**12) -> tuple[Fraction, Fraction]:
-    """Return exact rational (lo, hi) with lo^k <= x <= hi^k (strict when irrational)."""
-    assert x >= 0 and k >= 1
-    # Compute floor(scale * x^(1/k)) = floor((scale^k * x.numerator // x.denominator)^(1/k))
-    num = (scale ** k) * x.numerator
-    q = num // x.denominator
-    r = int_nth_root_floor(q, k)
-    lo = Fraction(r, scale)
-    hi = Fraction(r + 1, scale)
-    assert lo ** k <= x <= hi ** k
-    return lo, hi
-
-
 def poly_mul(p: list[Fraction], q: list[Fraction]) -> list[Fraction]:
-    res = [Fraction(0)] * (len(p) + len(q) - 1)
+    out = [Fraction(0)] * (len(p) + len(q) - 1)
     for i, a in enumerate(p):
         for j, b in enumerate(q):
-            res[i + j] += a * b
-    return res
+            out[i + j] += a * b
+    return out
 
 
 def poly_add(p: list[Fraction], q: list[Fraction]) -> list[Fraction]:
     n = max(len(p), len(q))
-    res = [Fraction(0)] * n
-    for i, a in enumerate(p):
-        res[i] += a
-    for i, b in enumerate(q):
-        res[i] += b
-    return res
+    out = [Fraction(0)] * n
+    for i in range(n):
+        if i < len(p):
+            out[i] += p[i]
+        if i < len(q):
+            out[i] += q[i]
+    return out
 
 
-def poly_scale(p: list[Fraction], c: Fraction) -> list[Fraction]:
-    return [c * a for a in p]
+def poly_sub(p: list[Fraction], q: list[Fraction]) -> list[Fraction]:
+    return poly_add(p, [-c for c in q])
 
 
 def poly_deriv(p: list[Fraction]) -> list[Fraction]:
@@ -104,278 +73,353 @@ def poly_trim(p: list[Fraction]) -> list[Fraction]:
     return out
 
 
+def poly_eval(p: list[Fraction], x: Fraction) -> Fraction:
+    acc = Fraction(0)
+    for c in reversed(p):
+        acc = acc * x + c
+    return acc
+
+
+def int_root_floor(n: int, k: int) -> int:
+    """Exact floor(n^(1/k)) for nonnegative integer n and positive integer k."""
+    assert n >= 0 and k >= 1
+    if n == 0:
+        return 0
+    lo = 1
+    hi = 1 << ((n.bit_length() + k - 1) // k + 1)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if mid ** k <= n:
+            lo = mid
+        else:
+            hi = mid - 1
+    assert lo ** k <= n < (lo + 1) ** k
+    return lo
+
+
+def rat_root_bracket(x: Fraction, k: int, scale: int = 10**12) -> tuple[Fraction, Fraction]:
+    """Exact rational bracket [lo, hi] around x^(1/k) for positive Fraction x."""
+    assert x > 0 and k >= 1
+    num = x.numerator * (scale ** k)
+    den = x.denominator
+    q_floor = num // den
+    r_lo = int_root_floor(q_floor, k)
+    if (r_lo ** k) * den == num:
+        val = Fraction(r_lo, scale)
+        return (val, val)
+    r_hi = r_lo + 1
+    assert (r_lo ** k) * den <= num < (r_hi ** k) * den
+    return (Fraction(r_lo, scale), Fraction(r_hi, scale))
+
+
 def check_1_skewness_sos() -> None:
-    """Verify Theorem 1(a) skewness SOS identity and strict monotonicity kappa(d1*d2) > kappa(d_i)."""
-    # 1a. Exact polynomial identity: (d - 1 - z)*(z + 1)^2 = -z^3 + (d - 3)*z^2 + (2*d - 3)*z + (d - 1)
+    """Theorem 1(a) & Theorem 2: weighted SOS identity and strict composite growth."""
     for d in range(2, 16):
-        lhs = poly_mul([Fraction(d - 1), Fraction(-1)], [Fraction(1), Fraction(2), Fraction(1)])
+        lhs = poly_mul(
+            [Fraction(d - 1), Fraction(-1)],
+            poly_mul([Fraction(1), Fraction(1)], [Fraction(1), Fraction(1)]),
+        )
         rhs = [Fraction(d - 1), Fraction(2 * d - 3), Fraction(d - 3), Fraction(-1)]
-        assert poly_trim(lhs) == poly_trim(rhs)
+        assert poly_trim(poly_sub(lhs, rhs)) == [Fraction(0)]
+        # Verify sum over extremal vector z = (d-1, -1, ..., -1)
+        zs = [Fraction(d - 1)] + [Fraction(-1)] * (d - 1)
+        assert sum(zs) == 0
+        assert sum(z * z for z in zs) == d * (d - 1)
+        assert sum(z * z * z for z in zs) == d * (d - 1) * (d - 2)
 
-        # Extremal vector z = (d-1, -1, ..., -1) saturates equality identically
-        z_ext = [Fraction(d - 1)] + [Fraction(-1)] * (d - 1)
-        assert sum(z_ext) == 0
-        assert sum(z * z for z in z_ext) == d * (d - 1)
-        assert sum(z * z * z for z in z_ext) == d * (d - 1) * (d - 2)
-        sos_val = sum((d - 1 - z) * (z + 1) ** 2 for z in z_ext)
-        assert sos_val == 0
-
-    # 1b. Strict growth of kappa(d)^2 = (d - 2)^2 / (d - 1) for all composite d = d1 * d2 (2 <= d1, d2 <= 25)
     for d1 in range(2, 26):
         for d2 in range(2, 26):
             d = d1 * d2
-            k_d_sq = Fraction((d - 2) ** 2, d - 1)
-            k_1_sq = Fraction((d1 - 2) ** 2, d1 - 1)
-            k_2_sq = Fraction((d2 - 2) ** 2, d2 - 1)
-            assert k_d_sq > k_1_sq and k_d_sq > k_2_sq
-            # Also verify exact algebraic factorization of numerator:
-            # (d - 2)^2*(d1 - 1) - (d1 - 2)^2*(d - 1) = (d - d1)*((d - 1)*(d1 - 1) - 1) > 0
-            diff_num = (d - 2) ** 2 * (d1 - 1) - (d1 - 2) ** 2 * (d - 1)
-            assert diff_num == (d - d1) * ((d - 1) * (d1 - 1) - 1)
-            assert diff_num > 0
+            for di in (d1, d2):
+                diff = (d - 2) ** 2 * (di - 1) - (di - 2) ** 2 * (d - 1)
+                factored = (d - di) * ((d - 1) * (di - 1) - 1)
+                assert diff == factored and diff > 0
+    print("CHECK_1_SKEWNESS_SOS=PASS")
 
 
 def check_2_octic_concavity_sos() -> None:
-    """Verify Theorem 4(a): exact symbolic derivatives and SOS positivity of P_8(s) for f_{H2}^{(2,2/3)}."""
-    # Rational parametrization s = ((1+x)/(1-x))^(1/3) > 1:
-    # u(s) = (s^6 + 6 s^3 + 1) / (2*(s^3 + 1)^2)
-    # h'(s) = -u'(s)/u(s) = N_h(s) / D_h(s)
-    # f(s) = 3 ln(s^2 + 1) - 2 ln(s^3 + 1), f'(s) = 6s/(s^2+1) - 6s^2/(s^3+1) = 6s(1-s)/((s^2+1)(s^3+1))
-    # Verify algebraic identity for u(s) = 1 - x(s)^2/2 where x(s) = (s^3 - 1)/(s^3 + 1):
-    s3_p1 = [Fraction(1), Fraction(0), Fraction(0), Fraction(1)]  # s^3 + 1
-    s3_m1 = [Fraction(-1), Fraction(0), Fraction(0), Fraction(1)]  # s^3 - 1
-    u_num = poly_add(poly_scale(poly_mul(s3_p1, s3_p1), Fraction(2)),
-                     poly_scale(poly_mul(s3_m1, s3_m1), Fraction(-1)))
-    u_num_expected = [Fraction(1), Fraction(0), Fraction(0), Fraction(6),
-                      Fraction(0), Fraction(0), Fraction(1)]  # s^6 + 6s^3 + 1
-    assert poly_trim(u_num) == u_num_expected
+    """Theorem 4(a): exact rational derivatives and ordinary polynomial SOS for P_8(s)."""
+    # From e^{-h(s)} = (s^6 + 6s^3 + 1) / (2*(s^3 + 1)^2):
+    #   dh/ds = 2*3*s^2/(s^3+1) - (6*s^5 + 18*s^2)/(s^6+6*s^3+1)
+    #         = [6s^2(s^6+6s^3+1) - (6s^5+18s^2)(s^3+1)] / [(s^3+1)(s^6+6s^3+1)]
+    p_s3p1 = [Fraction(1), Fraction(0), Fraction(0), Fraction(1)]
+    p_s6 = [Fraction(1), Fraction(0), Fraction(0), Fraction(6), Fraction(0), Fraction(0), Fraction(1)]
+    dh_num = poly_sub(
+        poly_mul([Fraction(0), Fraction(0), Fraction(6)], p_s6),
+        poly_mul(poly_deriv(p_s6), p_s3p1),
+    )
+    dh_num_expected = poly_mul(
+        [Fraction(0), Fraction(0), Fraction(12)],
+        poly_mul([Fraction(-1), Fraction(1)], [Fraction(1), Fraction(1), Fraction(1)]),
+    )
+    assert poly_trim(poly_sub(dh_num, dh_num_expected)) == [Fraction(0)]
 
-    # Verify -u'(s)/u(s) = 12 s^2 (s^3 - 1) / ((s^3 + 1)(s^6 + 6s^3 + 1)):
-    # Since u = N / D with D = 2 (s^3+1)^2, -u'/u = (D' N - N' D) / (N D)
-    D_poly = poly_scale(poly_mul(s3_p1, s3_p1), Fraction(2))
-    lhs_h = poly_add(poly_mul(poly_deriv(D_poly), u_num_expected),
-                     poly_scale(poly_mul(poly_deriv(u_num_expected), D_poly), Fraction(-1)))
-    # Expected numerator when denominator is 2*(s^3+1)^2*(s^6+6s^3+1) is 24 s^2 (s^3-1)(s^3+1)
-    rhs_h = poly_scale(poly_mul([Fraction(0), Fraction(0), Fraction(1)],
-                                poly_mul(s3_m1, s3_p1)), Fraction(24))
-    assert poly_trim(lhs_h) == poly_trim(rhs_h)
+    # From f(s) = 3*ln(s^2+1) - 2*ln(s^3+1):
+    #   df/ds = 6s/(s^2+1) - 6s^2/(s^3+1) = [6s(s^3+1) - 6s^2(s^2+1)] / [(s^2+1)(s^3+1)]
+    p_s2p1 = [Fraction(1), Fraction(0), Fraction(1)]
+    df_num = poly_sub(
+        poly_mul([Fraction(0), Fraction(6)], p_s3p1),
+        poly_mul([Fraction(0), Fraction(0), Fraction(6)], p_s2p1),
+    )
+    df_num_expected = poly_mul([Fraction(0), Fraction(-6)], [Fraction(-1), Fraction(1)])
+    assert poly_trim(poly_sub(df_num, df_num_expected)) == [Fraction(0)]
 
-    # Hence df/dh = f'(s)/h'(s) = - (s^6 + 6s^3 + 1) / (2 s (s^2 + 1) (s^2 + s + 1)) = -A(s) / B(s)
-    # Check cross-multiplication: f'(s) * D_h_red = -A(s) * N_h_red / ...
-    # Specifically, f'(s) = -6 s (s - 1) / ((s^2 + 1)(s^3 + 1))
-    # and h'(s) = 12 s^2 (s - 1)(s^2 + s + 1) / ((s^3 + 1)(s^6 + 6s^3 + 1))
-    # Dividing directly cancels (s - 1)/(s^3 + 1) and 6s to yield -(s^6 + 6s^3 + 1) / (2 s (s^2 + 1)(s^2 + s + 1)).
-    A = u_num_expected  # s^6 + 6s^3 + 1
-    B = poly_scale(poly_mul([Fraction(0), Fraction(1)],
-                            poly_mul([Fraction(1), Fraction(0), Fraction(1)],
-                                     [Fraction(1), Fraction(1), Fraction(1)])), Fraction(2))
-    # d/ds (df/dh) = -(A' B - A B') / B^2
-    # Wait: d^2f/dh^2 = (d/ds(df/dh)) / h'(s).
-    # Verify A'(s) B(s) - A(s) B'(s) = 2 (s - 1) (s^2 + s + 1) * P_8(s)? Let's check exact quotient!
-    num_d2 = poly_add(poly_mul(poly_deriv(A), B), poly_scale(poly_mul(A, poly_deriv(B)), Fraction(-1)))
-    P8 = [Fraction(1), Fraction(2), Fraction(7), Fraction(-6), Fraction(6),
-          Fraction(-6), Fraction(7), Fraction(2), Fraction(1)]
-    # Check num_d2 == 2 * (s - 1) * (s^2 + s + 1) * P8(s)?
-    # Note deg(A'B - AB') = 5 + 5 = 10; wait deg(A)=6, deg(B)=5 => deg(A'B - AB') = 10.
-    # Actually (s^3 - 1) has degree 3, P8 has degree 8 -> degree 11! Check degree of A'B - AB':
-    # A = s^6 + ..., B = 2 s^5 + ..., A'B - AB' = (6*2 - 1*10) s^10 = 2 s^10!
-    # Wait: P8 has deg 8, so cofactor has deg 2: (s^2 - 1) = (s - 1)(s + 1)!
-    expected_num_d2 = poly_scale(poly_mul([Fraction(-1), Fraction(0), Fraction(1)], P8), Fraction(2))
-    assert poly_trim(num_d2) == poly_trim(expected_num_d2)
+    # df/dh = (df/ds)/(dh/ds) = -A(s)/B(s)
+    A = p_s6
+    B = poly_mul(
+        [Fraction(0), Fraction(2)],
+        poly_mul(p_s2p1, [Fraction(1), Fraction(1), Fraction(1)]),
+    )
+    # Cross-multiply check: (df_num * p_s6) * B == -(dh_num * p_s2p1) * A
+    assert poly_trim(
+        poly_add(
+            poly_mul(poly_mul(df_num, p_s6), B),
+            poly_mul(poly_mul(dh_num, p_s2p1), A),
+        )
+    ) == [Fraction(0)]
 
-    # Since h'(s) > 0 for s > 1 and (s^2 - 1) > 0 for s > 1, sign(d^2f/dh^2) = -sign(P_8(s))!
-    # Verify exact SOS decomposition of P_8(s):
-    # P_8(s) = s^8 + 2s^7 + 4s^6 + 3 s^4 (s - 1)^2 + 3 s^2 (s - 1)^2 + 4s^2 + 2s + 1
-    sm1_sq = [Fraction(1), Fraction(-2), Fraction(1)]
-    sos_poly = [Fraction(1), Fraction(2), Fraction(4), Fraction(0), Fraction(0),
-                Fraction(0), Fraction(4), Fraction(2), Fraction(1)]
-    sos_poly = poly_add(sos_poly, poly_scale(poly_mul([Fraction(0), Fraction(0), Fraction(1)], sm1_sq), Fraction(3)))
-    sos_poly = poly_add(sos_poly, poly_scale(poly_mul([Fraction(0), Fraction(0), Fraction(0), Fraction(0), Fraction(1)], sm1_sq), Fraction(3)))
-    assert poly_trim(sos_poly) == P8
+    # Exact derivative of -A/B is -(A'B - AB')/B^2; check A'B - AB' = 2*(s^2 - 1)*P_8(s)
+    P8 = [
+        Fraction(1), Fraction(2), Fraction(7), Fraction(-6),
+        Fraction(6), Fraction(-6), Fraction(7), Fraction(2), Fraction(1),
+    ]
+    wronskian = poly_sub(poly_mul(poly_deriv(A), B), poly_mul(A, poly_deriv(B)))
+    expected_w = poly_mul([Fraction(-2), Fraction(0), Fraction(2)], P8)
+    assert poly_trim(poly_sub(wronskian, expected_w)) == [Fraction(0)]
 
-    # Also verify exact algebraic form of d^2f/dh^2 denominator cancellation:
-    # (d/ds(df/dh)) / h'(s) = - 2(s-1)(s+1) P8 / (4 s^2 (s^2+1)^2 (s^2+s+1)^2) * ((s+1)(s^2-s+1)(s^6+6s^3+1)) / (12 s^2 (s-1)(s^2+s+1))
-    # = - (s+1)^2 (s^2-s+1) (s^6+6s^3+1) P8 / (24 s^4 (s^2+1)^2 (s^2+s+1)^3). Exact!
+    # Check ordinary polynomial SOS decomposition over Q[s]:
+    # P_8(s) = (s^4 + s^3)^2 + 3*s^6 + 3*s^4*(s-1)^2 + 3*s^2*(s-1)^2 + 3*s^2 + (s+1)^2
+    s_m_1_sq = [Fraction(1), Fraction(-2), Fraction(1)]
+    sos_terms = [
+        poly_mul([Fraction(0), Fraction(0), Fraction(0), Fraction(1), Fraction(1)],
+                 [Fraction(0), Fraction(0), Fraction(0), Fraction(1), Fraction(1)]),
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0), Fraction(0), Fraction(0), Fraction(3)],
+        poly_mul([Fraction(0), Fraction(0), Fraction(0), Fraction(0), Fraction(3)], s_m_1_sq),
+        poly_mul([Fraction(0), Fraction(0), Fraction(3)], s_m_1_sq),
+        [Fraction(0), Fraction(0), Fraction(3)],
+        poly_mul([Fraction(1), Fraction(1)], [Fraction(1), Fraction(1)]),
+    ]
+    P8_sos = [Fraction(0)]
+    for term in sos_terms:
+        P8_sos = poly_add(P8_sos, term)
+    assert poly_trim(poly_sub(P8, P8_sos)) == [Fraction(0)]
+    print("CHECK_2_OCTIC_CONCAVITY_SOS=PASS")
 
 
 def check_3_golden_ratio_limit() -> None:
-    """Verify Theorem 4(d): exact palindromic sextic factorization and ln(9/8) limit."""
-    # df/dh = -1  <=>  s^6 + 6 s^3 + 1 = 2 s (s^2 + 1)(s^2 + s + 1)
-    # <=>  s^6 - 2 s^5 - 2 s^4 + 2 s^3 - 2 s^2 - 2 s + 1 = 0
-    sextic = [Fraction(1), Fraction(-2), Fraction(-2), Fraction(2), Fraction(-2), Fraction(-2), Fraction(1)]
-    f1 = [Fraction(1), Fraction(-3), Fraction(1)]  # s^2 - 3s + 1 (roots phi^2 and phi^{-2})
-    f2 = [Fraction(1), Fraction(-1), Fraction(1)]  # s^2 - s + 1 (no real roots)
-    f3 = [Fraction(1), Fraction(2), Fraction(1)]   # (s + 1)^2 (root -1)
-    assert poly_trim(poly_mul(poly_mul(f1, f2), f3)) == sextic
+    """Theorem 4(d): exact palindromic sextic, cubic reduction, and Delta_inf = ln(9/8)."""
+    A = [Fraction(1), Fraction(0), Fraction(0), Fraction(6), Fraction(0), Fraction(0), Fraction(1)]
+    B = poly_mul(
+        [Fraction(0), Fraction(2)],
+        poly_mul([Fraction(1), Fraction(0), Fraction(1)], [Fraction(1), Fraction(1), Fraction(1)]),
+    )
+    sextic = poly_sub(A, B)
+    factored = poly_mul(
+        poly_mul([Fraction(1), Fraction(-3), Fraction(1)], [Fraction(1), Fraction(-1), Fraction(1)]),
+        poly_mul([Fraction(1), Fraction(1)], [Fraction(1), Fraction(1)]),
+    )
+    assert poly_trim(poly_sub(sextic, factored)) == [Fraction(0)]
 
-    # Reduced cubic in w = s + 1/s: w^3 - 2 w^2 - 5 w + 6 = (w - 3)(w - 1)(w + 2)
+    # Reduced cubic in w = s + s^{-1}: w^3 - 2w^2 - 5w + 6 = (w-3)(w-1)(w+2)
     cubic = [Fraction(6), Fraction(-5), Fraction(-2), Fraction(1)]
-    cf = poly_mul(poly_mul([Fraction(-3), Fraction(1)], [Fraction(-1), Fraction(1)]), [Fraction(2), Fraction(1)])
-    assert poly_trim(cf) == cubic
+    c_fac = poly_mul(
+        poly_mul([Fraction(-3), Fraction(1)], [Fraction(-1), Fraction(1)]),
+        [Fraction(2), Fraction(1)],
+    )
+    assert poly_trim(poly_sub(cubic, c_fac)) == [Fraction(0)]
+    assert poly_eval(cubic, Fraction(3)) == 0
 
-    # At w = 3 (s* = (3 + sqrt(5))/2 > 1):
-    # s*^3 + s*^{-3} = w^3 - 3w = 18
-    # u(s*) = (s*^3 + 6 + s*^{-3}) / (2 * (s*^3 + 2 + s*^{-3})) = (18 + 6) / (2 * 20) = 3/5
-    w = Fraction(3)
-    s3_sum = w ** 3 - 3 * w
+    w_star = Fraction(3)
+    s3_sum = w_star ** 3 - 3 * w_star
     assert s3_sum == 18
-    u_star = Fraction(s3_sum + 6, 2 * (s3_sum + 2))
+    u_star = (s3_sum + 6) / (2 * (s3_sum + 2))
+    exp_f_star = (w_star ** 3) / (s3_sum + 2)
+    exp_delta = exp_f_star / (2 * u_star)
     assert u_star == Fraction(3, 5)
-    # x*^2 = 2*(1 - u*) = 4/5
-    x_star_sq = 2 * (1 - u_star)
-    assert x_star_sq == Fraction(4, 5)
-    # exp(f(h*)) = (s*^2 + 1)^3 / (s*^3 + 1)^2 = (s* + 1/s*)^3 / (s*^3 + 2 + s*^{-3}) = w^3 / (s3_sum + 2) = 27/20
-    exp_f_star = Fraction(w ** 3, s3_sum + 2)
     assert exp_f_star == Fraction(27, 20)
-    # exp(Delta_inf) = exp(f(h*)) * exp(h*) / 2 = (27/20) * (5/3) / 2 = 9/8
-    exp_delta_inf = exp_f_star * Fraction(1, u_star) * Fraction(1, 2)
-    assert exp_delta_inf == Fraction(9, 8)
+    assert exp_delta == Fraction(9, 8)
+    print("CHECK_3_GOLDEN_RATIO_LIMIT=PASS (u*=3/5, exp(f*)=27/20, exp(Delta_inf)=9/8)")
 
 
 def check_4_critical_line_dichotomy() -> None:
-    """Verify Theorem 3(b): exact critical-line identity (d+2)^2 - 16(d-1) = (d-2)(d-10)."""
+    """Theorem 3(b): (d+2)^2 - 16(d-1) = (d-2)(d-10) => g(d) > 4 iff d >= 11."""
     for d in range(2, 65):
         lhs = (d + 2) ** 2 - 16 * (d - 1)
         rhs = (d - 2) * (d - 10)
         assert lhs == rhs
-        if d in (4, 8):
+        if d in (2, 10):
+            assert lhs == 0
+        elif 3 <= d <= 9:
             assert lhs < 0
-        elif d >= 11:
+        else:
             assert lhs > 0
-    # Verify exact g(d)^2 values for powers of 2
-    assert Fraction((4 + 2) ** 2, 4 - 1) == Fraction(12, 1) < 16
-    assert Fraction((8 + 2) ** 2, 8 - 1) == Fraction(100, 7) < 16
-    assert Fraction((16 + 2) ** 2, 16 - 1) == Fraction(108, 5) > 16
-    assert Fraction((32 + 2) ** 2, 32 - 1) == Fraction(1156, 31) > 16
+    print("CHECK_4_CRITICAL_LINE_DICHOTOMY=PASS (d>=11 <=> m>=4 on H_2^m)")
 
 
-def check_5_finite_eps_rational_certificates() -> list[dict]:
-    """Verify Theorem 4(c): exact pure-Q integer-power counterexample certificates for m = 2,3,4,5,6,8."""
+def check_5_finite_eps_rational_certs() -> None:
+    """Theorem 4(c) & Table 1: pure-rational integer-power certificates for m in {2,3,4,5,6,8}."""
     cases = [(2, 7), (3, 9), (4, 11), (5, 14), (6, 19), (8, 34)]
-    results = []
     for m, k in cases:
-        d = 2 ** m
-        N = k * k + d - 1
+        d = 1 << m
+        D = d - 1
+        N = k * k + D
         p0 = Fraction(k * k, N)
         p1 = Fraction(1, N)
-        assert p0 + (d - 1) * p1 == 1
+        S2 = p0 * p0 + D * p1 * p1
+        assert S2 > Fraction(1, 2)
 
-        # Exact Fourier probabilities for |psi~_d> = (k, 1, ..., 1)^T under H_2^{otimes m}
-        q0 = Fraction((k + d - 1) ** 2, d * N)
+        x_sq = 2 * (1 - S2)
+        assert 0 < x_sq < 1
+        _, x_hi = rat_root_bracket(x_sq, 2)
+        assert x_hi < 1
+
+        q0 = Fraction((k + D) ** 2, d * N)
         q1 = Fraction((k - 1) ** 2, d * N)
-        assert q0 + (d - 1) * q1 == 1
+        assert q0 + D * q1 == 1
 
-        # Exact exp(-H_2(p)) = u and x_prod^2 = 2*(1 - u) < 1 (first arch H_2(p) < ln 2)
-        u = p0 ** 2 + (d - 1) * (p1 ** 2)
-        assert u > Fraction(1, 2)  # strictly inside [0, ln 2)
-        X = 2 * (1 - u)
-        assert 0 < X < 1
+        _, q0_23_hi = rat_root_bracket(q0 * q0, 3)
+        _, q1_23_hi = rat_root_bracket(q1 * q1, 3)
+        lhs_hi = q0_23_hi + D * q1_23_hi
 
-        # Certify A_ent := q0^(2/3) + (d-1)*q1^(2/3) < B_prod := (d/2)^(1/3)*(((1+sqrt(X))/2)^(2/3) + ((1-sqrt(X))/2)^(2/3))
-        # Using strict rational brackets verified by exact integer cubing/squaring:
-        _, a0_hi = rat_root_bounds(q0 ** 2, 3, scale=10**12)
-        _, a1_hi = rat_root_bounds(q1 ** 2, 3, scale=10**12)
-        A_hi = a0_hi + (d - 1) * a1_hi
-        assert a0_hi ** 3 >= q0 ** 2 and a1_hi ** 3 >= q1 ** 2
+        c_lo, _ = rat_root_bracket(Fraction(1 << (m - 1), 1), 3)
+        u_plus = (1 + x_hi) / 2
+        u_minus = (1 - x_hi) / 2
+        up_23_lo, _ = rat_root_bracket(u_plus * u_plus, 3)
+        um_23_lo, _ = rat_root_bracket(u_minus * u_minus, 3)
+        rhs_lo = c_lo * (up_23_lo + um_23_lo)
 
-        # Since g(x) = ((1+x)/2)^(2/3) + ((1-x)/2)^(2/3) is strictly decreasing on (0,1),
-        # an UPPER bracket x_hi >= sqrt(X) gives a rigorous LOWER bound on g(sqrt(X))!
-        _, x_hi = rat_root_bounds(X, 2, scale=10**12)
-        assert x_hi ** 2 >= X and x_hi < 1
-        c_lo, _ = rat_root_bounds(Fraction(d, 2), 3, scale=10**12)
-        u_lo, _ = rat_root_bounds(((1 + x_hi) / 2) ** 2, 3, scale=10**12)
-        v_lo, _ = rat_root_bounds(((1 - x_hi) / 2) ** 2, 3, scale=10**12)
-        assert c_lo ** 3 <= Fraction(d, 2)
-        assert u_lo ** 3 <= ((1 + x_hi) / 2) ** 2
-        assert v_lo ** 3 <= ((1 - x_hi) / 2) ** 2
-        B_lo = c_lo * (u_lo + v_lo)
+        assert lhs_hi < rhs_lo, f"Failed rational cert at m={m}, k={k}"
 
-        assert A_hi < B_lo, f"Certificate failed at m={m}, k={k}: A_hi={A_hi} >= B_lo={B_lo}"
-
-        # Special clean check for m=2, k=7: exact reduced fractions
-        if m == 2:
-            assert N == 52
-            assert p0 == Fraction(49, 52) and p1 == Fraction(1, 52)
-            assert q0 == Fraction(25, 52) and q1 == Fraction(9, 52)
-            assert u == Fraction(601, 676)
-            assert X == Fraction(75, 338)
-            # Also verify compact 6-digit human-readable brackets for Lean & Appendix A:
-            # 25^(2/3) + 3*9^(2/3) < 2^(1/3) * ((26 + 5*sqrt(6))^(2/3) + (26 - 5*sqrt(6))^(2/3))
-            r_hi = Fraction(24495, 10000)  # > sqrt(6) (2.4494897...)
-            assert r_hi ** 2 > 6
-            # Upper bounds on 25^(2/3) and 9^(2/3)
-            lhs1_hi = Fraction(85499, 10000)  # > 25^(2/3) (8.5498797...)
-            lhs2_hi = Fraction(43268, 10000)  # > 9^(2/3) (4.3267487...)
-            assert lhs1_hi ** 3 > 625
-            assert lhs2_hi ** 3 > 81
-            lhs_compact = lhs1_hi + 3 * lhs2_hi  # 21.5303
-            # Lower bounds on 2^(1/3), (26 + 5*r_hi)^(2/3), (26 - 5*r_hi)^(2/3)
-            # Note: (26+5x)^(2/3) + (26-5x)^(2/3) is strictly decreasing in x on (0, 26/5),
-            # so using r_hi > sqrt(6) gives a rigorous LOWER bound!
-            c2_lo = Fraction(12599, 10000)  # < 2^(1/3) (1.2599210...)
-            assert c2_lo ** 3 < 2
-            p_plus = 26 + 5 * r_hi   # 38.2475
-            p_minus = 26 - 5 * r_hi  # 13.7525
-            up_lo = Fraction(113519, 10000)  # < p_plus^(2/3) (11.35190...)
-            um_lo = Fraction(57401, 10000)   # < p_minus^(2/3) (5.74012...)
-            assert up_lo ** 3 < p_plus ** 2
-            assert um_lo ** 3 < p_minus ** 2
-            rhs_compact = c2_lo * (up_lo + um_lo)  # > 21.5345
-            assert lhs_compact < rhs_compact
-
-        results.append({
-            "m": m, "d": d, "k": k, "N": N,
-            "u": u, "X": X, "q0": q0, "q1": q1,
-            "margin_rat": B_lo - A_hi,
-        })
-    return results
+    # Compact 5-digit human-readable brackets for m=2, k=7 in Theorem 4(c):
+    r_hi = Fraction(24495, 10000)
+    assert r_hi * r_hi > 6
+    a1 = Fraction(85499, 10000)
+    a2 = Fraction(43268, 10000)
+    c2 = Fraction(12599, 10000)
+    up = Fraction(113519, 10000)
+    um = Fraction(57401, 10000)
+    assert a1 ** 3 > 25 ** 2
+    assert a2 ** 3 > 9 ** 2
+    assert c2 ** 3 < 2
+    assert up ** 3 < (26 + 5 * r_hi) ** 2
+    assert um ** 3 < (26 - 5 * r_hi) ** 2
+    assert a1 + 3 * a2 == Fraction(215303, 10000)
+    assert c2 * (up + um) == Fraction(215342108, 10000000)
+    assert a1 + 3 * a2 < c2 * (up + um)
+    print("CHECK_5_FINITE_EPS_RATIONAL_CERTS=PASS (6 dimensions: m=[2, 3, 4, 5, 6, 8])")
 
 
-def check_6_explicit_remainder_constant() -> None:
-    """Verify Theorem 1(b) explicit rational constant C_{d,beta} = 75 * beta * (d - 1) for D*eps <= 1/25."""
-    # All rational inequalities from the proof of Theorem 1(b):
-    # With r_max = 1/5 (= sqrt(D*eps)_max):
-    r = Fraction(1, 5)
-    # |w_k| <= 2*r + r^2 = 11/25 < 1/2
-    w_max = 2 * r + r ** 2
+def check_6_explicit_remainder_const() -> None:
+    """Theorem 1(b): exact rational remainder arithmetic for C_{d,beta}=75*beta*(d-1) and 4*beta*d."""
+    w_max = Fraction(2, 5) + Fraction(1, 25)
     assert w_max == Fraction(11, 25) and w_max < Fraction(1, 2)
-    # avg(w^2) / eps <= 4 + 4*r + r^2 = 121/25
-    w2_coeff = 4 + 4 * r + r ** 2
+    w2_coeff = Fraction(4) + Fraction(4, 5) + Fraction(1, 25)
     assert w2_coeff == Fraction(121, 25)
-    # |Z| / (beta*(1-beta)*eps) <= (1/2)*w2_coeff + (1/4)*w2_coeff*(2+r)*r + (5/2)*(w2_coeff^2)*r^2
-    z_coeff = (Fraction(1, 2) * w2_coeff
-               + Fraction(1, 4) * w2_coeff * (2 + r) * r
-               + Fraction(5, 2) * (w2_coeff ** 2) * (r ** 2))
-    assert z_coeff < 6
-    # |Z| <= (1/4) * 6 * (1/25) = 3/50 < 1/2
-    assert Fraction(1, 4) * 6 * (r ** 2) == Fraction(3, 50) < Fraction(1, 2)
-    # Total coefficient / beta <= (1/2)*(D + 4/5) + (1/4)*(12/5 + 12*D + 6*D/5 + D/25) + (5/2)*(121/25)^2*D + 9
-    # Check for D = 1 (worst case for constant-vs-D ratio) and check slope in D:
-    slope_D = Fraction(1, 2) + Fraction(1, 4) * (12 + Fraction(6, 5) + Fraction(1, 25)) + Fraction(5, 2) * (w2_coeff ** 2)
-    const_term = Fraction(2, 5) + Fraction(3, 5) + Fraction(9, 1)
-    assert slope_D + const_term < 75  # holds for all D >= 1 since slope_D < 75 and slope_D + const_term < 75!
-    assert slope_D < 75
+    z_coeff = (Fraction(1, 2) + Fraction(1, 4) * w_max + Fraction(5, 2) * (w_max ** 2)) * w2_coeff
+    assert z_coeff < Fraction(6)
+    assert Fraction(6) * Fraction(1, 4) * Fraction(1, 25) == Fraction(3, 50) < Fraction(1, 2)
+
+    coeff_D = Fraction(1, 2) + Fraction(331, 100) + Fraction(5, 2) * (w2_coeff ** 2)
+    coeff_1 = Fraction(2, 5) + Fraction(3, 5) + Fraction(9)
+    assert coeff_D == Fraction(31187, 500)
+    assert coeff_1 == Fraction(10)
+    for D in range(1, 20):
+        assert coeff_D * D + coeff_1 < Fraction(75) * D
+        # Upper bound constant: 2 + 2/5 + (331/100)*(D-1) < 4*(D+1)
+        assert Fraction(12, 5) + Fraction(331, 100) * (D - 1) < Fraction(4) * (D + 1)
+    print("CHECK_6_EXPLICIT_REMAINDER_CONST=PASS (C_{d,beta}=75*beta*(d-1), upper=4*beta*d)")
+
+
+def check_7_critical_line_concavity_p10() -> None:
+    """Theorem 3(b): exact u-rationalization derivatives and degree-10 concavity polynomial P_10(u)."""
+    # h(u) = ln 2 + 3*ln(1+u^4) - 2*ln(1+3u^4)
+    # dh/du = 12u^3/(1+u^4) - 24u^3/(1+3u^4) = 12u^3(u^4 - 1) / [(1+u^4)(1+3u^4)]
+    p_1pu4 = [Fraction(1), Fraction(0), Fraction(0), Fraction(0), Fraction(1)]
+    p_1p3u4 = [Fraction(1), Fraction(0), Fraction(0), Fraction(0), Fraction(3)]
+    dh_num = poly_sub(
+        poly_mul([Fraction(0), Fraction(0), Fraction(0), Fraction(12)], p_1p3u4),
+        poly_mul([Fraction(0), Fraction(0), Fraction(0), Fraction(24)], p_1pu4),
+    )
+    dh_expected = [Fraction(0), Fraction(0), Fraction(0), Fraction(-12), Fraction(0), Fraction(0), Fraction(0), Fraction(12)]
+    assert poly_trim(poly_sub(dh_num, dh_expected)) == [Fraction(0)]
+
+    # f(u) = 4*ln(1+u^3) - 3*ln(1+u^4)
+    # df/du = 12u^2/(1+u^3) - 12u^3/(1+u^4) = 12u^2(1 - u) / [(1+u^3)(1+u^4)]
+    p_1pu3 = [Fraction(1), Fraction(0), Fraction(0), Fraction(1)]
+    df_num = poly_sub(
+        poly_mul([Fraction(0), Fraction(0), Fraction(12)], p_1pu4),
+        poly_mul([Fraction(0), Fraction(0), Fraction(0), Fraction(12)], p_1pu3),
+    )
+    df_expected = [Fraction(0), Fraction(0), Fraction(12), Fraction(-12)]
+    assert poly_trim(poly_sub(df_num, df_expected)) == [Fraction(0)]
+
+    # df/dh = -N(u)/D(u), N = 1 + 3u^4, D = u(1+u)(1+u^2)(1+u^3)
+    N = p_1p3u4
+    D = poly_mul(
+        poly_mul([Fraction(0), Fraction(1)], [Fraction(1), Fraction(1)]),
+        poly_mul([Fraction(1), Fraction(0), Fraction(1)], p_1pu3),
+    )
+    # Cross-multiply check: (df_num * p_1p3u4) * D == -(dh_num * p_1pu3) * N
+    assert poly_trim(
+        poly_add(
+            poly_mul(poly_mul(df_num, p_1p3u4), D),
+            poly_mul(poly_mul(dh_num, p_1pu3), N),
+        )
+    ) == [Fraction(0)]
+
+    # P_10(u) = D'(u)N(u) - D(u)N'(u)
+    P10 = poly_sub(poly_mul(poly_deriv(D), N), poly_mul(D, poly_deriv(N)))
+    P10_expected = [
+        Fraction(1), Fraction(2), Fraction(3), Fraction(8), Fraction(-4),
+        Fraction(0), Fraction(4), Fraction(0), Fraction(3), Fraction(6), Fraction(9),
+    ]
+    assert poly_trim(poly_sub(P10, P10_expected)) == [Fraction(0)]
+
+    # Positive decomposition on (0,1):
+    # P_10(u) = 9u^10 + 6u^9 + 3u^8 + 4u^6 + 4u^3(1 - u) + 4u^3 + 3u^2 + 2u + 1
+    P10_pos = poly_add(
+        [Fraction(1), Fraction(2), Fraction(3), Fraction(4), Fraction(0),
+         Fraction(0), Fraction(4), Fraction(0), Fraction(3), Fraction(6), Fraction(9)],
+        poly_mul([Fraction(0), Fraction(0), Fraction(0), Fraction(4)], [Fraction(1), Fraction(-1)]),
+    )
+    assert poly_trim(poly_sub(P10, P10_pos)) == [Fraction(0)]
+    print("CHECK_7_CRITICAL_LINE_CONCAVITY_P10=PASS")
+
+
+def check_8_shannon_exact_int_cert() -> None:
+    """Theorem 3(c): exact integer-power certificate for Shannon (1,1) at m=64, eps=1/128."""
+    # Pythagorean triple (20, 21, 29): z = 21/29 => x = 20/29 => p=(25/29, 4/29), q=(49/58, 9/58)
+    assert 20 * 20 + 21 * 21 == 29 * 29
+    assert Fraction(1, 2) * (1 - Fraction(21, 29)) == Fraction(4, 29)
+    assert Fraction(1, 2) * (1 - Fraction(20, 29)) == Fraction(9, 58)
+    assert Fraction(4, 29) < Fraction(9, 58) < Fraction(1, 2)
+
+    # Exact integer-power equivalence of b(1/128) + (1/2)*ln(2) < b(4/29):
+    # Multiply by 128*29 = 3712 and exponentiate:
+    # 2^28864 * 5^6400 < 29^3712 * 127^3683
+    lhs_int = (1 << 28864) * (5 ** 6400)
+    rhs_int = (29 ** 3712) * (127 ** 3683)
+    assert lhs_int < rhs_int
+    margin_bits = rhs_int.bit_length() - lhs_int.bit_length()
+    assert margin_bits == 48
+    print(f"CHECK_8_SHANNON_EXACT_INT_CERT=PASS (m=64, eps=1/128, bit_margin={margin_bits})")
 
 
 def main() -> None:
-    audit = ast_audit_self()
-    assert audit == (0, 0, 0), f"AST audit failed: {audit}"
+    me = Path(__file__).resolve()
+    audit = ast_audit(me)
+    print(f"AST_AUDIT={audit}")
+    assert audit == (0, 0, 0), f"Floating-point contamination detected: {audit}"
     check_1_skewness_sos()
     check_2_octic_concavity_sos()
     check_3_golden_ratio_limit()
     check_4_critical_line_dichotomy()
-    certs = check_5_finite_eps_rational_certificates()
-    check_6_explicit_remainder_constant()
-
-    digest = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    print(f"AST_AUDIT={audit}")
-    print("CHECK_1_SKEWNESS_SOS=PASS")
-    print("CHECK_2_OCTIC_CONCAVITY_SOS=PASS")
-    print("CHECK_3_GOLDEN_RATIO_LIMIT=PASS (u*=3/5, exp(f*)=27/20, exp(Delta_inf)=9/8)")
-    print("CHECK_4_CRITICAL_LINE_DICHOTOMY=PASS (d>=11 <=> m>=4 on H_2^m)")
-    print(f"CHECK_5_FINITE_EPS_RATIONAL_CERTS=PASS ({len(certs)} dimensions: m={[c['m'] for c in certs]})")
-    print("CHECK_6_EXPLICIT_REMAINDER_CONST=PASS (C_{d,beta}=75*beta*(d-1))")
-    print(f"SCRIPT_SHA256={digest}")
+    check_5_finite_eps_rational_certs()
+    check_6_explicit_remainder_const()
+    check_7_critical_line_concavity_p10()
+    check_8_shannon_exact_int_cert()
+    sha = hashlib.sha256(me.read_bytes()).hexdigest()
+    print(f"SCRIPT_SHA256={sha}")
     print("ZERO_FLOAT_ALL_PASS")
 
 

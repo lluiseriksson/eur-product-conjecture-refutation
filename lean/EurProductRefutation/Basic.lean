@@ -395,4 +395,77 @@ theorem explicit_remainder_constant_bound (D : Int) (hD : 1 ≤ D) :
     31187 * D + 5000 < 37500 * D := by
   omega
 
+
+/-- 14. Ordinary polynomial SOS identity for P_8(s) (Theorem 4(a)):
+    P_8(s) = (s^4+s^3)^2 + 3s^6 + 3s^4(s-1)^2 + 3s^2(s-1)^2 + 3s^2 + (s+1)^2. -/
+theorem octic_ordinary_sos_identity (s : Int) :
+    s^8 + 2*s^7 + 7*s^6 - 6*s^5 + 6*s^4 - 6*s^3 + 7*s^2 + 2*s + 1 =
+      (s^4 + s^3)^2 + 3*s^6 + 3*s^4*(s - 1)^2 + 3*s^2*(s - 1)^2 + 3*s^2 + (s + 1)^2 := by
+  have expand_all :
+      (s^4 + s^3)^2 + 3*s^6 + 3*s^4*(s - 1)^2 + 3*s^2*(s - 1)^2 + 3*s^2 + (s + 1)^2
+      = s^8 + 2*s^7 + 7*s^6 - 6*s^5 + 6*s^4 - 6*s^3 + 7*s^2 + 2*s + 1 := by
+    simp only [Int.pow_succ, Int.pow_zero, Int.one_mul, Int.mul_one,
+               Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub, Int.mul_assoc]
+    omega
+  exact expand_all.symm
+
+/-- 15. Critical-line (3/2, 3/4) degree-10 concavity polynomial positivity on (0, 1) (Theorem 3(b)):
+    Cleared denominator for u = a / b with 0 < a < b:
+    9a^10 + 6a^9 b + 3a^8 b^2 + 4a^6 b^4 - 4a^4 b^6 + 8a^3 b^7 + 3a^2 b^8 + 2a b^9 + b^10 > 0. -/
+theorem critical_line_p10_identity (a b : Int) :
+    9*a^10 + 6*a^9*b + 3*a^8*b^2 + 4*a^6*b^4 - 4*a^4*b^6 + 8*a^3*b^7 + 3*a^2*b^8 + 2*a*b^9 + b^10 =
+      9*a^10 + 6*a^9*b + 3*a^8*b^2 + 4*a^6*b^4 + 4*a^3*b^6*(b - a) + 4*a^3*b^7 + 3*a^2*b^8 + 2*a*b^9 + b^10 := by
+  have h1 : 4*a^3*b^6*(b - a) = 4*a^3*b^7 - 4*a^4*b^6 := by
+    rw [Int.mul_sub]
+    have hm1 : 4*a^3*b^6*b = 4*a^3*b^7 := by
+      rw [Int.mul_assoc, ← Int.pow_succ]
+    have hm2 : 4*a^3*b^6*a = 4*a^4*b^6 := by
+      rw [Int.mul_assoc (4*a^3), Int.mul_comm (b^6) a, ← Int.mul_assoc (4*a^3), Int.mul_assoc 4 (a^3) a, ← Int.pow_succ]
+    rw [hm1, hm2]
+  have h2 : 8*a^3*b^7 = 4*a^3*b^7 + 4*a^3*b^7 := by
+    have : (8 : Int) = 4 + 4 := by decide
+    rw [this, Int.add_mul, Int.add_mul]
+  rw [h1, h2]
+  omega
+
+theorem critical_line_p10_pos_unit (a b : Int) (ha : 0 < a) (hb : a < b) :
+    0 < 9*a^10 + 6*a^9*b + 3*a^8*b^2 + 4*a^6*b^4 - 4*a^4*b^6 + 8*a^3*b^7 + 3*a^2*b^8 + 2*a*b^9 + b^10 := by
+  rw [critical_line_p10_identity]
+  have hb0 : 0 < b := Int.lt_trans ha hb
+  have ha0 : 0 <= a := Int.le_of_lt ha
+  have hb_ge : 0 <= b := Int.le_of_lt hb0
+  have hdiff : 0 <= b - a := Int.sub_nonneg.mpr (Int.le_of_lt hb)
+  have pow_nn : ∀ (x : Int) (n : Nat), 0 <= x -> 0 <= x^n := by
+    intro x n hx
+    induction n with
+    | zero => simp [Int.pow_zero]
+    | succ k ih =>
+      rw [Int.pow_succ]
+      exact Int.mul_nonneg ih hx
+  have pow_pos : ∀ (x : Int) (n : Nat), 0 < x -> 0 < x^n := by
+    intro x n hx
+    induction n with
+    | zero => simp [Int.pow_zero]
+    | succ k ih =>
+      rw [Int.pow_succ]
+      exact Int.mul_pos ih hx
+  have t1 : 0 <= 9*a^10 := Int.mul_nonneg (by decide) (pow_nn a 10 ha0)
+  have t2 : 0 <= 6*a^9*b := Int.mul_nonneg (Int.mul_nonneg (by decide) (pow_nn a 9 ha0)) hb_ge
+  have t3 : 0 <= 3*a^8*b^2 := Int.mul_nonneg (Int.mul_nonneg (by decide) (pow_nn a 8 ha0)) (pow_nn b 2 hb_ge)
+  have t4 : 0 <= 4*a^6*b^4 := Int.mul_nonneg (Int.mul_nonneg (by decide) (pow_nn a 6 ha0)) (pow_nn b 4 hb_ge)
+  have t5 : 0 <= 4*a^3*b^6*(b - a) :=
+    Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (by decide) (pow_nn a 3 ha0)) (pow_nn b 6 hb_ge)) hdiff
+  have t6 : 0 <= 4*a^3*b^7 := Int.mul_nonneg (Int.mul_nonneg (by decide) (pow_nn a 3 ha0)) (pow_nn b 7 hb_ge)
+  have t7 : 0 <= 3*a^2*b^8 := Int.mul_nonneg (Int.mul_nonneg (by decide) (pow_nn a 2 ha0)) (pow_nn b 8 hb_ge)
+  have t8 : 0 <= 2*a*b^9 := Int.mul_nonneg (Int.mul_nonneg (by decide) ha0) (pow_nn b 9 hb_ge)
+  have t9 : 0 < b^10 := pow_pos b 10 hb0
+  clear ha hb hb0 ha0 hb_ge hdiff pow_nn pow_pos
+  omega
+
+/-- 16. Pythagorean triple (20, 21, 29) and monotonicity ordering 4/29 < 9/58 < 1/2
+    for the exact finite Shannon (1, 1) certificate at m = 64, eps = 1/128 (Theorem 3(c)). -/
+theorem shannon_pythagorean_triple :
+    (20 : Int)^2 + 21^2 = 29^2 ∧ (4 : Int) * 58 < 9 * 29 ∧ (9 : Int) * 2 < 58 := by
+  decide
+
 end EurProductRefutation

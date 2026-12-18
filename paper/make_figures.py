@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -95,7 +96,7 @@ ax2.grid(True, alpha=0.25)
 ax2.legend(loc="upper right", frameon=True, framealpha=0.92)
 
 plt.tight_layout()
-plt.savefig("/srv/work/lenovo-ym/gem125-classic-r1/repo/paper/figures/fig1_diagram_collapse.png", dpi=300)
+plt.savefig(str(Path(__file__).resolve().parent / "figures" / "fig1_diagram_collapse.png"), dpi=300)
 plt.close()
 
 # === FIGURE 2: Critical-Line Dichotomy g(d) & All-Alpha Collapse ===
@@ -105,7 +106,7 @@ ds = np.linspace(2.0, 34.0, 400)
 gs = (ds + 2.0) / np.sqrt(ds - 1.0)
 ax1.plot(ds, gs, color="#1f77b4", lw=2.0, label=r"$g(d) = (d+2)/\sqrt{d-1}$")
 ax1.axhline(4.0, color="k", lw=1.4, ls="--", label=r"Qubit product ceiling $g(2) = 4$")
-for d_pt, col, lab in [(4, "#d62728", r"$m=2,3$ (no small-$\varepsilon$ viol.)"), (8, "#d62728", None),
+for d_pt, col, lab in [(4, "#d62728", r"$m=2,3$ (no small-$\varepsilon$ sym. viol.)"), (8, "#d62728", None),
                        (16, "#2ca02c", r"$m \geq 4$ ($d \geq 16$: refuted)"), (32, "#2ca02c", None)]:
     ax1.plot([d_pt], [(d_pt + 2.0) / np.sqrt(d_pt - 1.0)], "o", color=col, ms=7, label=lab)
 ax1.axvline(10.0, color="gray", lw=1.0, ls=":")
@@ -118,8 +119,23 @@ ax1.set_ylim(3.35, 6.4)
 ax1.grid(True, alpha=0.25)
 ax1.legend(loc="upper left", frameon=True, framealpha=0.92)
 
-# Right panel: MU excess H_a(p) + H_b(q) - m ln 2 vs m across dual pairs alpha > 1
-ms = np.arange(2, 42, 2)
+# Right panel: MU excess H_a(p) + H_b(q) - m ln 2 vs m across dual pairs alpha >= 1 (including Shannon)
+ms = np.arange(4, 68, 4)
+# Shannon alpha = 1.00 with dimension-dependent eps_m = h_* / ln(2^m - 1)
+h_sh = 0.4164955307
+excs_sh = []
+for m in ms:
+    d = 2.0 ** m
+    D = d - 1.0
+    eps_m = h_sh / np.log(D)
+    b_e = -eps_m * np.log(eps_m) - (1.0 - eps_m) * np.log(1.0 - eps_m)
+    hp = b_e + eps_m * np.log(D)
+    q0 = (np.sqrt(1.0 - eps_m) + np.sqrt(D * eps_m)) ** 2 / d
+    b_q = -q0 * np.log(q0) - (1.0 - q0) * np.log(1.0 - q0)
+    hq_m = b_q - q0 * np.log(D) + np.log(D / d)
+    excs_sh.append(hp + hq_m)
+ax2.semilogy(ms, excs_sh, "s--", ms=3.5, lw=1.7, color="#111111", label=r"$\alpha=1.00$ (Shannon)")
+
 pal = ["#9467bd", "#1f77b4", "#2ca02c", "#ff7f0e", "#d62728"]
 for a_val, lab, col in [(1.1, r"$\alpha=1.10$", pal[0]),
                         (1.25, r"$\alpha=1.25$", pal[1]),
@@ -138,17 +154,16 @@ for a_val, lab, col in [(1.1, r"$\alpha=1.10$", pal[0]),
         excs.append(hp + hq_m)
     ax2.semilogy(ms, excs, "o-", ms=3.5, lw=1.6, color=col, label=lab)
 
-# Shade uniform product floor band (~0.097 to 0.139)
-ax2.axhspan(0.097, 0.140, color="#aaaaaa", alpha=0.25, label=r"Product floor band $\Delta_\infty^{(\alpha,\beta)}$")
+ax2.axhspan(0.097, 0.140, color="#aaaaaa", alpha=0.25, label=r"Peak excess band $\Delta_\infty^{(\alpha,\beta)}$")
 ax2.set_xlabel(r"Number of qubits $m$ ($d = 2^m$)")
 ax2.set_ylabel(r"MU excess $H_\alpha(p) + H_\beta(q) - m\ln 2$ (nats)")
-ax2.set_title(r"(b) Exponential collapse below product floor for all $\alpha > 1$")
-ax2.set_xlim(1, 41)
-ax2.set_ylim(1e-5, 0.4)
+ax2.set_title(r"(b) Collapse below product excess for all $\alpha \geq 1$")
+ax2.set_xlim(3, 66)
+ax2.set_ylim(1e-5, 0.55)
 ax2.grid(True, which="both", alpha=0.22)
 ax2.legend(loc="lower left", frameon=True, framealpha=0.92, ncol=2)
 
 plt.tight_layout()
-plt.savefig("/srv/work/lenovo-ym/gem125-classic-r1/repo/paper/figures/fig2_phase_transition.png", dpi=300)
+plt.savefig(str(Path(__file__).resolve().parent / "figures" / "fig2_phase_transition.png"), dpi=300)
 plt.close()
 print("FIGURES_GENERATED_OK")

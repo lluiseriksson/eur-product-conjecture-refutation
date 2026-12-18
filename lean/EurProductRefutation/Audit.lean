@@ -7,9 +7,13 @@ import EurProductRefutation.Basic
 #print axioms EurProductRefutation.skewness_strict_growth
 #print axioms EurProductRefutation.octic_sos_identity
 #print axioms EurProductRefutation.octic_positivity_pos
+#print axioms EurProductRefutation.octic_ordinary_sos_identity
 #print axioms EurProductRefutation.golden_limit_cubic
 #print axioms EurProductRefutation.critical_line_identity
 #print axioms EurProductRefutation.critical_line_refutation_ge11
 #print axioms EurProductRefutation.critical_line_m2_m3_no_violation
+#print axioms EurProductRefutation.critical_line_p10_identity
+#print axioms EurProductRefutation.critical_line_p10_pos_unit
 #print axioms EurProductRefutation.m2_counterexample_rational_cert
 #print axioms EurProductRefutation.explicit_remainder_constant_bound
+#print axioms EurProductRefutation.shannon_pythagorean_triple

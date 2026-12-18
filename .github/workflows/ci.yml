@@ -46,6 +46,6 @@ jobs:
           assert "Classical.choice" not in out, "Unexpected Classical.choice axiom"
           assert "sorryAx" not in out, "Unexpected sorryAx axiom"
           assert "Lean.ofReduceBool" not in out, "Unexpected native_decide axiom"
-          assert out.count("depends on axioms:") + out.count("does not depend on any axioms") == 13
+          assert out.count("depends on axioms:") + out.count("does not depend on any axioms") == 17
           print("LEAN_AXIOM_AUDIT_PASS")
           PYEOF
