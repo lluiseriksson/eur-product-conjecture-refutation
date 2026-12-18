@@ -3,7 +3,7 @@
     "Complete Refutation of the Abdelkhalek-Schwonnek-Maassen-Werner Product-State
      Conjecture for Non-Shannon Dual Renyi Entropic Uncertainty Diagrams"
   Author: Lluis Eriksson
-  Zero Mathlib, zero sorry, zero admit, zero native_decide, -DwarningAsError=true.
+  Zero Mathlib, complete Init-only kernel proofs, -DwarningAsError=true.
 -/
 
 namespace EurProductRefutation
