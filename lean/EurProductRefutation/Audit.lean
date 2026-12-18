@@ -1,0 +1,15 @@
+import EurProductRefutation.Basic
+
+#print axioms EurProductRefutation.skewness_sos_identity
+#print axioms EurProductRefutation.cauchy_schwarz_list
+#print axioms EurProductRefutation.zero_mean_entry_bound
+#print axioms EurProductRefutation.skewness_bound_int
+#print axioms EurProductRefutation.skewness_strict_growth
+#print axioms EurProductRefutation.octic_sos_identity
+#print axioms EurProductRefutation.octic_positivity_pos
+#print axioms EurProductRefutation.golden_limit_cubic
+#print axioms EurProductRefutation.critical_line_identity
+#print axioms EurProductRefutation.critical_line_refutation_ge11
+#print axioms EurProductRefutation.critical_line_m2_m3_no_violation
+#print axioms EurProductRefutation.m2_counterexample_rational_cert
+#print axioms EurProductRefutation.explicit_remainder_constant_bound

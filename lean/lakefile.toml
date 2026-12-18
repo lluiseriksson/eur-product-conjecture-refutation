@@ -1,0 +1,7 @@
+name = "EurProductRefutation"
+version = "0.1.0"
+defaultTargets = ["EurProductRefutation"]
+
+[[lean_lib]]
+name = "EurProductRefutation"
+moreLeanArgs = ["-DwarningAsError=true"]
